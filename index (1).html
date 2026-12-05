@@ -1,0 +1,2503 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Victor Academy Pro - All-in-One EdTech & Mock Test Super App</title>
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Victor Academy" />
+  <link id="faviconLink" rel="icon" type="image/svg+xml" href="" />
+  <link id="appleTouchIconLink" rel="apple-touch-icon" href="" />
+  <link id="pwa-manifest" rel="manifest" href="" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Plus Jakarta Sans', 'Noto Sans Devanagari', sans-serif; background-color: #f1f5f9; color: #0f172a; -webkit-tap-highlight-color: transparent; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .animate-fade { animation: fadeIn 0.25s ease-out forwards; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-20 md:pb-6">
+
+  <!-- TOP NAVBAR -->
+  <header class="bg-slate-900 text-white sticky top-0 z-40 shadow-lg border-b border-slate-800">
+    <div class="max-w-6xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('home')">
+        <div id="headerLogoWrap" class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 font-extrabold text-xl flex items-center justify-center shadow overflow-hidden shrink-0">
+          <img id="headerLogoImg" src="" alt="Logo" class="hidden w-full h-full object-cover" />
+          <span id="headerLogoLetter">V</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <h1 class="font-extrabold text-base md:text-lg tracking-tight leading-none">VICTOR ACADEMY</h1>
+            <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[10px] font-bold px-1.5 py-0.5 rounded">SUPER PRO</span>
+          </div>
+          <p class="text-[11px] text-slate-400 mt-0.5">विजयी भवः • क्लासेज, मॉक टेस्ट व स्टडी पोर्टल</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-1.5">
+        <div id="streakPill" onclick="switchTab('profile')" class="hidden sm:flex items-center gap-1.5 bg-slate-800 border border-slate-700 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer">
+          <span class="text-orange-400">🔥 <span id="headerStreak">1</span>d</span>
+          <span class="text-slate-600">|</span>
+          <span class="text-amber-300">🪙 <span id="headerCoins">50</span></span>
+        </div>
+        <button id="langToggleBtn" onclick="toggleAppLanguage()" class="bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-extrabold px-2.5 py-1.5 rounded-lg" title="Switch Hindi / English">
+          🌐 HI
+        </button>
+        <button id="installBtn" onclick="triggerInstall()" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg items-center gap-1 shadow">
+          📲 Install
+        </button>
+        <button id="studentHeaderBtn" onclick="switchTab('profile')" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-2.5 py-1.5 rounded-lg">
+          👤 लॉगिन
+        </button>
+        <button id="adminHeaderBtn" onclick="openAdminGate()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold px-2.5 py-1.5 rounded-lg">
+          🔒 Admin
+        </button>
+      </div>
+    </div>
+
+    <!-- DESKTOP NAV -->
+    <nav class="hidden md:block bg-slate-800/80 border-t border-slate-700/70">
+      <div class="max-w-6xl mx-auto px-4 flex gap-1">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-amber-400 text-amber-300">🏠 होम व टेस्ट</button>
+        <button onclick="switchTab('courses')" data-nav="courses" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white">🎓 बैच व वीडियो क्लासेज</button>
+        <button onclick="switchTab('notes')" data-nav="notes" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white">📚 नोट्स / PDF / फ़ॉर्मूला</button>
+        <button onclick="switchTab('leaderboard')" data-nav="leaderboard" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white">🏆 लीडरबोर्ड</button>
+        <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-300 hover:text-white">👤 मेरी प्रोफ़ाइल</button>
+        <button id="desktopAdminTab" onclick="openAdminGate()" data-nav="admin" class="nav-btn hidden px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-amber-400">⚙️ Admin Panel</button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- NOTICE TICKER -->
+  <div id="noticeBar" class="bg-amber-50 border-b border-amber-200 px-3 py-2 text-xs text-amber-900">
+    <div class="max-w-6xl mx-auto flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 truncate">
+        <span class="bg-amber-500 text-white font-bold px-2 py-0.5 rounded text-[10px] shrink-0">LIVE अपडेट</span>
+        <p id="noticeText" class="font-medium truncate">Victor Academy Super App में स्वागत है! रोज़ाना क्विज़ दें और XP Coins जीतें।</p>
+      </div>
+      <span id="cloudStatusBadge" class="shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-slate-200 text-slate-700">💾 Local Mode</span>
+    </div>
+  </div>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 py-4">
+
+    <!-- ==================== TAB 1: HOME, DAILY DOSE & MOCK TEST ==================== -->
+    <section id="tab-home" class="tab-section animate-fade space-y-4">
+      <!-- Hero Banner -->
+      <div class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white rounded-2xl p-4 md:p-6 shadow-md relative overflow-hidden">
+        <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <img id="heroBannerImg" src="" alt="Banner" class="hidden w-16 h-16 md:w-20 md:h-20 rounded-2xl object-cover border-2 border-amber-400/50 shadow-lg shrink-0" />
+            <div>
+              <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                <span class="bg-amber-400/20 text-amber-300 border border-amber-400/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full">🎯 All-in-One Exam Portal</span>
+                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 text-[11px] font-bold px-2.5 py-0.5 rounded-full">🔥 Streak: <span id="heroStreakNum">1</span> दिन | 🪙 <span id="heroCoinsNum">50</span> Coins</span>
+              </div>
+              <h2 id="welcomeHeading" class="text-xl md:text-2xl font-extrabold">स्वागत है, भावी अधिकारी!</h2>
+              <p class="text-xs md:text-sm text-slate-300 mt-1">मॉक टेस्ट, वीडियो लेक्चर, DPP, करेंट अफ़ेयर्स और टॉपिक-वाइज़ एनालिसिस एक ही जगह।</p>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button onclick="startDailyCapsule()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs md:text-sm px-4 py-2.5 rounded-xl shadow">
+              ⚡ डेली 10 क्विज़ (+20 🪙)
+            </button>
+            <button onclick="switchTab('courses')" class="bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs md:text-sm px-4 py-2.5 rounded-xl shadow">
+              🎓 कोर्सेज व क्लासेज
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">कुल प्रश्न बैंक</p>
+          <p id="statTotalQ" class="text-xl font-extrabold text-indigo-600 mt-0.5">0</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">वीडियो व PDF नोट्स</p>
+          <p id="statTotalResources" class="text-xl font-extrabold text-emerald-600 mt-0.5">0</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">आपके दिए टेस्ट</p>
+          <p id="statTestsTaken" class="text-xl font-extrabold text-amber-600 mt-0.5">0</p>
+        </div>
+        <div class="bg-white p-3.5 rounded-xl border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-500 font-medium">औसत सटीकता</p>
+          <p id="statAvgAcc" class="text-xl font-extrabold text-slate-800 mt-0.5">0%</p>
+        </div>
+      </div>
+
+      <!-- Question of the Day (Poll) + Test Setup Grid -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-5">
+          <div class="flex items-center justify-between mb-3">
+            <h3 class="font-extrabold text-base md:text-lg text-slate-800">📝 नया मॉक टेस्ट / CBT परीक्षा शुरू करें</h3>
+            <span id="availableSubjectCount" class="text-xs bg-indigo-50 text-indigo-700 font-bold px-2.5 py-1 rounded-full">0 प्रश्न</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">विषय चुनें (Subject / PYQ)</label>
+              <select id="testSubject" onchange="updateAvailableCount()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500">
+                <option value="ALL">सभी विषय (Mixed Test)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">प्रश्नों की संख्या</label>
+              <select id="testCount" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500">
+                <option value="10">10 प्रश्न (त्वरित क्विज़)</option>
+                <option value="25" selected>25 प्रश्न (मिनी टेस्ट)</option>
+                <option value="50">50 प्रश्न (प्रैक्टिस सेट)</option>
+                <option value="100">100 प्रश्न (फुल मॉक टेस्ट)</option>
+                <option value="ALL">सभी उपलब्ध प्रश्न</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">समय सीमा (Timer)</label>
+              <select id="testTime" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500">
+                <option value="0">बिना टाइमर (Practice Mode)</option>
+                <option value="10">10 मिनट</option>
+                <option value="20" selected>20 मिनट</option>
+                <option value="45">45 मिनट</option>
+                <option value="90">90 मिनट</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">नेगेटिव मार्किंग</label>
+              <select id="testNegative" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2.5 text-sm font-semibold focus:outline-none focus:border-indigo-500">
+                <option value="0">कोई नहीं (0)</option>
+                <option value="0.25" selected>-0.25 (1/4 कटौती)</option>
+                <option value="0.33">-0.33 (1/3 कटौती)</option>
+                <option value="1">-1.00 (1 अंक कटौती)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
+            <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600">
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="shuffleCheck" checked class="w-4 h-4 accent-indigo-600 rounded">
+                प्रश्नों को शफ़ल करें
+              </label>
+              <label class="flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" id="instantFeedbackCheck" class="w-4 h-4 accent-indigo-600 rounded">
+                तुरंत उत्तर दिखाएं
+              </label>
+            </div>
+
+            <button onclick="startTest()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm px-6 py-3 rounded-xl shadow-md transition">
+              🚀 मॉक टेस्ट शुरू करें
+            </button>
+          </div>
+        </div>
+
+        <!-- Question of the Day Widget -->
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <span class="bg-purple-100 text-purple-800 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">🌟 आज का सवाल (Poll)</span>
+              <span class="text-[11px] font-bold text-amber-600">+10 🪙 Coins</span>
+            </div>
+            <p id="qotdQuestion" class="text-xs md:text-sm font-bold text-slate-900 leading-snug"></p>
+            <div id="qotdOptions" class="mt-2.5 space-y-1.5"></div>
+          </div>
+          <p id="qotdFeedback" class="hidden mt-2 text-[11px] font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg"></p>
+        </div>
+      </div>
+
+      <!-- Quick Action Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="font-bold text-sm text-slate-800">⭐ बुकमार्क कठिन प्रश्न (<span id="bookmarkCountText">0</span>)</h4>
+            <p class="text-xs text-slate-500">सेव किए गए प्रश्नों का दोबारा अभ्यास करें।</p>
+          </div>
+          <button onclick="startBookmarkedTest()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs px-3.5 py-2.5 rounded-xl shrink-0">
+            प्रैक्टिस करें
+          </button>
+        </div>
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex items-center justify-between gap-3">
+          <div>
+            <h4 class="font-bold text-sm text-slate-800">📲 मोबाइल में ऐप इंस्टॉल करें</h4>
+            <p class="text-xs text-slate-500">बिना ब्राउज़र बार के फुल-स्क्रीन ऐप की तरह चलाएं।</p>
+          </div>
+          <button onclick="openInstallHelp()" class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs px-3.5 py-2.5 rounded-xl shrink-0">
+            इंस्टॉल गाइड
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACTIVE CBT TEST ARENA ==================== -->
+    <section id="tab-exam" class="tab-section hidden animate-fade space-y-3">
+      <div class="bg-slate-900 text-white rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2 shadow">
+        <div>
+          <span id="examSubjectBadge" class="text-[11px] bg-indigo-500/30 text-indigo-200 px-2 py-0.5 rounded font-bold">Subject</span>
+          <h3 class="font-bold text-sm mt-1">प्रश्न <span id="qCurrentNum">1</span> / <span id="qTotalNum">10</span></h3>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="bg-slate-800 border border-slate-700 px-2.5 py-1.5 rounded-xl text-xs font-mono text-emerald-300" title="इस प्रश्न पर लगा समय">
+            ⏳ <span id="qTimeSpentBadge">0s</span>
+          </div>
+          <div id="timerBox" class="bg-slate-800 border border-slate-700 px-3 py-1.5 rounded-xl font-mono font-extrabold text-amber-400 text-sm">
+            ⏱️ 20:00
+          </div>
+          <button onclick="confirmSubmitTest()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs px-3.5 py-2 rounded-xl shadow">
+            सबमिट करें
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+        <div class="lg:col-span-2 bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-5 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+              <span class="text-xs font-bold text-slate-500">सही: <span class="text-emerald-600">+1</span> | गलत: <span id="negBadge" class="text-rose-600">-0.25</span></span>
+              <div class="flex items-center gap-1.5">
+                <button onclick="toggleAppLanguage()" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50">
+                  🌐 <span id="examLangLabel">HI / EN</span>
+                </button>
+                <button id="bookmarkQBtn" onclick="toggleBookmarkCurrent()" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-amber-50">
+                  ☆ सेव
+                </button>
+                <button onclick="openDoubtModal()" class="text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 text-indigo-600 hover:bg-indigo-50">
+                  💬 Doubt
+                </button>
+              </div>
+            </div>
+
+            <p id="questionText" class="text-base md:text-lg font-bold text-slate-900 mt-4 leading-relaxed"></p>
+
+            <div id="questionImageBox" class="hidden mt-3">
+              <img id="questionImageEl" src="" alt="Question Diagram" class="max-h-60 rounded-xl border border-slate-200 bg-slate-50 object-contain" />
+            </div>
+
+            <div id="optionsContainer" class="mt-4 space-y-2.5"></div>
+
+            <div id="instantExpBox" class="hidden mt-4 p-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-xs md:text-sm text-indigo-950">
+              <p class="font-bold text-indigo-800 mb-1">💡 व्याख्या (Explanation):</p>
+              <p id="instantExpText"></p>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex gap-1.5">
+              <button onclick="prevQuestion()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs px-3.5 py-2.5 rounded-xl">⬅️ पिछला</button>
+              <button onclick="clearResponse()" class="bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs px-3 py-2.5 rounded-xl">हटाएं</button>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="markForReviewAndNext()" class="bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs px-3 py-2.5 rounded-xl">🟣 रिव्यू व अगला</button>
+              <button onclick="nextQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2.5 rounded-xl">अगला ➡️</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <h4 class="font-extrabold text-sm text-slate-800 mb-2">प्रश्न पैलेट (Question Palette)</h4>
+          <div class="grid grid-cols-2 gap-1.5 text-[11px] font-semibold text-slate-600 mb-3 pb-2 border-b border-slate-100">
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span> उत्तर दिया</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-rose-500 inline-block"></span> छोड़ा गया</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-purple-500 inline-block"></span> रिव्यू के लिए</span>
+            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-slate-200 inline-block"></span> नहीं देखा</span>
+          </div>
+          <div id="paletteGrid" class="grid grid-cols-5 sm:grid-cols-6 lg:grid-cols-5 gap-1.5 max-h-64 overflow-y-auto pr-1"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADVANCED RESULT & TOPIC ANALYTICS VIEW ==================== -->
+    <section id="tab-result" class="tab-section hidden animate-fade space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 text-center">
+        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full">📊 विस्तृत परिणाम विश्लेषण</span>
+        <h2 class="text-2xl md:text-3xl font-extrabold text-slate-900 mt-2">आपका स्कोर: <span id="resFinalScore" class="text-indigo-600">0</span></h2>
+        <p id="resStudentMeta" class="text-xs text-slate-500 mt-1"></p>
+
+        <div class="grid grid-cols-2 md:grid-cols-5 gap-2.5 mt-4">
+          <div class="bg-amber-50 border border-amber-200 p-3 rounded-xl">
+            <p class="text-[11px] text-amber-800 font-bold">🏆 अनुमानित रैंक</p>
+            <p id="resRank" class="text-lg font-extrabold text-amber-900">#1</p>
+          </div>
+          <div class="bg-purple-50 border border-purple-200 p-3 rounded-xl">
+            <p class="text-[11px] text-purple-800 font-bold">📈 पर्सेंटाइल</p>
+            <p id="resPercentile" class="text-lg font-extrabold text-purple-900">95%</p>
+          </div>
+          <div class="bg-emerald-50 border border-emerald-200 p-3 rounded-xl">
+            <p class="text-[11px] text-emerald-700 font-bold">✅ सही / ❌ गलत</p>
+            <p class="text-lg font-extrabold text-slate-800"><span id="resCorrect" class="text-emerald-600">0</span> / <span id="resWrong" class="text-rose-600">0</span></p>
+          </div>
+          <div class="bg-indigo-50 border border-indigo-200 p-3 rounded-xl">
+            <p class="text-[11px] text-indigo-700 font-bold">🎯 सटीकता</p>
+            <p id="resAccuracy" class="text-lg font-extrabold text-indigo-700">0%</p>
+          </div>
+          <div class="col-span-2 md:col-span-1 bg-slate-50 border border-slate-200 p-3 rounded-xl">
+            <p class="text-[11px] text-slate-600 font-bold">⏱️ औसत गति</p>
+            <p id="resAvgSpeed" class="text-lg font-extrabold text-slate-800">0s/Q</p>
+          </div>
+        </div>
+
+        <div class="mt-5 text-left bg-slate-50 border border-slate-200 rounded-2xl p-4">
+          <h3 class="font-extrabold text-sm text-slate-800 mb-2.5">🔍 विषय-वार प्रदर्शन (Strong vs Weak Areas)</h3>
+          <div id="topicBreakdownList" class="space-y-2.5"></div>
+        </div>
+
+        <div class="mt-4 flex flex-wrap justify-center gap-2">
+          <button onclick="switchTab('home')" class="bg-indigo-600 text-white font-bold text-xs px-4 py-2.5 rounded-xl">🏠 होम पर जाएं</button>
+          <button onclick="switchTab('leaderboard')" class="bg-amber-400 text-slate-950 font-bold text-xs px-4 py-2.5 rounded-xl">🏆 लीडरबोर्ड देखें</button>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-5">
+        <h3 class="font-extrabold text-base text-slate-800 mb-3">📖 सभी प्रश्नों के उत्तर, लिया गया समय व व्याख्या</h3>
+        <div id="solutionsList" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BATCHES, VIDEO LECTURES & STORE ==================== -->
+    <section id="tab-courses" class="tab-section hidden animate-fade space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">🎓 Victor Academy कोर्सेज व वीडियो बैच</h2>
+          <p class="text-xs text-slate-500">हर बैच में वीडियो लेक्चर, PDF नोट्स और डेली प्रैक्टिस (DPP) एक साथ पाएं।</p>
+        </div>
+        <div class="flex gap-1.5 bg-white p-1 rounded-xl border border-slate-200">
+          <button onclick="filterCourses('all')" id="courseFilterAll" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white">सभी बैच</button>
+          <button onclick="filterCourses('my')" id="courseFilterMy" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600">मेरे बैच</button>
+        </div>
+      </div>
+
+      <div id="coursesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-extrabold text-base md:text-lg text-slate-900">🎬 वीडियो लेक्चर लाइब्रेरी (Recorded Classes)</h3>
+            <p class="text-xs text-slate-500">सीधे ऐप के अंदर क्लास वीडियो देखें और संबंधित नोट्स पढ़ें।</p>
+          </div>
+          <select id="videoSubjectFilter" onchange="renderVideosList()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-1.5 text-xs font-bold">
+            <option value="ALL">सभी विषय</option>
+          </select>
+        </div>
+        <div id="videosGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: NOTES, PDF & FORMULA FLASHCARDS ==================== -->
+    <section id="tab-notes" class="tab-section hidden animate-fade space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div>
+          <h2 class="text-xl font-extrabold text-slate-900">📚 स्टडी नोट्स, फ़ॉर्मूला पॉकेट व PDF</h2>
+          <p class="text-xs text-slate-500">महत्वपूर्ण PDF नोट्स पढ़ें या फ़्लैशकार्ड से तेज़ रिवीजन करें।</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <select id="notesSubjectFilter" onchange="renderNotesList()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold">
+            <option value="ALL">सभी विषय</option>
+          </select>
+          <input type="text" id="notesSearchInput" oninput="renderNotesList()" placeholder="नोट्स या PDF खोजें..." class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs font-medium" />
+        </div>
+      </div>
+
+      <div class="bg-gradient-to-r from-indigo-600 to-purple-700 text-white rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="bg-white/20 text-[10px] font-extrabold px-2 py-0.5 rounded uppercase">Quick Revision</span>
+          <h3 id="flashcardFront" class="font-extrabold text-sm md:text-base mt-1">प्रथम n प्राकृत संख्याओं के वर्गों का योग = ?</h3>
+          <p id="flashcardBack" class="hidden text-xs md:text-sm text-amber-200 font-bold mt-1">उत्तर: n(n + 1)(2n + 1) / 6</p>
+        </div>
+        <div class="flex gap-2 shrink-0">
+          <button onclick="flipFlashcard()" class="bg-white text-indigo-900 font-extrabold text-xs px-3.5 py-2 rounded-xl">👁️ सूत्र देखें</button>
+          <button onclick="nextFlashcard()" class="bg-indigo-900/60 hover:bg-indigo-900 text-white font-bold text-xs px-3.5 py-2 rounded-xl border border-white/20">अगला ➡️</button>
+        </div>
+      </div>
+
+      <div id="notesGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 4: LEADERBOARD ==================== -->
+    <section id="tab-leaderboard" class="tab-section hidden animate-fade space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 md:p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">🏆 Victor Academy लीडरबोर्ड</h2>
+            <p class="text-xs text-slate-500">मॉक टेस्ट में सर्वश्रेष्ठ प्रदर्शन करने वाले छात्र</p>
+          </div>
+          <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full">Top Performers</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs md:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700">
+                <th class="p-2.5 rounded-l-lg">रैंक</th>
+                <th class="p-2.5">छात्र का नाम</th>
+                <th class="p-2.5">लक्ष्य परीक्षा</th>
+                <th class="p-2.5">टेस्ट</th>
+                <th class="p-2.5">स्कोर</th>
+                <th class="p-2.5 rounded-r-lg">सटीकता</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboardBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: STUDENT LOGIN & PROFILE ==================== -->
+    <section id="tab-profile" class="tab-section hidden animate-fade space-y-4">
+      <div id="authContainer" class="max-w-md mx-auto bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+        <div class="text-center mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-indigo-600 text-white font-extrabold text-xl flex items-center justify-center mx-auto shadow overflow-hidden">
+            <img id="authLogoImg" src="" alt="V" class="hidden w-full h-full object-cover" />
+            <span id="authLogoLetter">V</span>
+          </div>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-2">स्टूडेंट लॉगिन / रजिस्ट्रेशन</h2>
+          <p class="text-xs text-slate-500">अपने XP Coins, स्ट्रीक, टेस्ट स्कोर और कोर्सेज को सुरक्षित रखें</p>
+        </div>
+
+        <div class="flex bg-slate-100 p-1 rounded-xl mb-4">
+          <button id="tabLoginBtn" onclick="toggleAuthMode('login')" class="flex-1 py-2 text-xs font-extrabold rounded-lg bg-white text-indigo-600 shadow-sm">लॉगिन करें</button>
+          <button id="tabRegisterBtn" onclick="toggleAuthMode('register')" class="flex-1 py-2 text-xs font-extrabold rounded-lg text-slate-600">नया अकाउंट बनाएं</button>
+        </div>
+
+        <form onsubmit="handleStudentAuth(event)" class="space-y-3">
+          <div id="regNameField" class="hidden">
+            <label class="block text-xs font-bold text-slate-700 mb-1">पूरा नाम *</label>
+            <input type="text" id="stuName" placeholder="उदा. राहुल शर्मा" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+          </div>
+          <div id="regMobileField" class="hidden">
+            <label class="block text-xs font-bold text-slate-700 mb-1">मोबाइल नंबर *</label>
+            <input type="tel" id="stuMobile" placeholder="10 अंकों का मोबाइल नंबर" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+          </div>
+          <div id="regExamField" class="hidden">
+            <label class="block text-xs font-bold text-slate-700 mb-1">लक्ष्य परीक्षा (Target Exam)</label>
+            <select id="stuExam" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm bg-white">
+              <option value="MP Police Constable">MP Police Constable</option>
+              <option value="MPPSC Pre + Mains">MPPSC Pre + Mains</option>
+              <option value="SSC GD / CGL / CHSL">SSC GD / CGL / CHSL</option>
+              <option value="MP Patwari / Vyapam">MP Patwari / Vyapam</option>
+              <option value="Railway / Army">Railway / Army</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">ईमेल या मोबाइल नंबर *</label>
+            <input type="text" id="stuLoginId" required placeholder="student@gmail.com या मोबाइल" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">पासवर्ड *</label>
+            <input type="password" id="stuPassword" required placeholder="अपना पासवर्ड डालें" class="w-full border border-slate-300 rounded-xl px-3 py-2.5 text-sm" />
+          </div>
+          <button type="submit" id="authSubmitBtn" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-sm py-3 rounded-xl shadow">
+            लॉगिन करें
+          </button>
+        </form>
+      </div>
+
+      <div id="profileContainer" class="hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div id="profAvatar" class="w-14 h-14 rounded-2xl bg-indigo-600 text-white font-extrabold text-2xl flex items-center justify-center">S</div>
+            <div>
+              <h2 id="profName" class="text-lg font-extrabold text-slate-900">Student Name</h2>
+              <p id="profMeta" class="text-xs text-slate-500">Exam • Mobile</p>
+              <div class="flex gap-2 mt-1.5">
+                <span class="bg-orange-100 text-orange-800 text-[11px] font-bold px-2 py-0.5 rounded">🔥 <span id="profStreak">1</span> दिन स्ट्रीक</span>
+                <span class="bg-amber-100 text-amber-800 text-[11px] font-bold px-2 py-0.5 rounded">🪙 <span id="profCoins">50</span> XP Coins</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="logoutStudent()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs px-4 py-2.5 rounded-xl border border-rose-200">
+            🚪 लॉगआउट करें
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <h3 class="font-extrabold text-base text-slate-800 mb-3">🎓 मेरे कोर्सेज और पेमेंट स्थिति</h3>
+          <div id="studentEnrollmentsList" class="space-y-2 text-xs"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4">
+          <h3 class="font-extrabold text-base text-slate-800 mb-3">📜 पिछली परीक्षाओं का इतिहास</h3>
+          <div id="studentHistoryList" class="space-y-2 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 6: ADMIN SUPER CONTROL PANEL ==================== -->
+    <section id="tab-admin" class="tab-section hidden animate-fade space-y-4">
+      <div class="bg-slate-900 text-white rounded-2xl p-4 flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="text-lg font-extrabold text-amber-400">⚙️ Victor Academy सुपर एडमिन कंट्रोल पैनल</h2>
+          <p class="text-xs text-slate-300">लोगो, प्रश्न, वीडियो क्लास, PDF, कोर्सेज, पेमेंट अप्रूवल व लाइव क्लाउड सिंक नियंत्रित करें</p>
+        </div>
+        <button onclick="lockAdmin()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3.5 py-2 rounded-xl">
+          🔒 Admin लॉक करें
+        </button>
+      </div>
+
+      <div class="flex gap-1.5 overflow-x-auto no-scrollbar pb-1">
+        <button onclick="switchAdminSub('questions')" data-asub="questions" class="asub-btn bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">📝 प्रश्न बैंक व JSON</button>
+        <button onclick="switchAdminSub('videos')" data-asub="videos" class="asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🎬 वीडियो लेक्चर</button>
+        <button onclick="switchAdminSub('notes')" data-asub="notes" class="asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">📚 Notes व PDF</button>
+        <button onclick="switchAdminSub('courses')" data-asub="courses" class="asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🎓 कोर्सेज मैनेजर</button>
+        <button onclick="switchAdminSub('payments')" data-asub="payments" class="asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">💳 पेमेंट अप्रूवल <span id="pendingPayBadge" class="bg-rose-500 text-white px-1.5 py-0.2 rounded-full ml-1">0</span></button>
+        <button onclick="switchAdminSub('branding')" data-asub="branding" class="asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">🖼️ लोगो व इमेज</button>
+        <button onclick="switchAdminSub('doubts')" data-asub="doubts" class="asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">💬 छात्र Doubts</button>
+        <button onclick="switchAdminSub('settings')" data-asub="settings" class="asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0">☁️ क्लाउड सिंक व UPI</button>
+      </div>
+
+      <!-- ADMIN SUB 1: QUESTIONS & JSON -->
+      <div id="asub-questions" class="asub-section space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-extrabold text-sm text-slate-800">➕ नया प्रश्न जोड़ें (Bilingual HI/EN + Image)</h3>
+            <input type="text" id="newQSubject" placeholder="विषय (जैसे: Mathematics - Percentage)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <textarea id="newQText" rows="2" placeholder="हिंदी में प्रश्न लिखें *" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs"></textarea>
+            <input type="text" id="newQTextEn" placeholder="अंग्रेज़ी में प्रश्न (English translation - वैकल्पिक)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">🖼️ प्रश्न के साथ चित्र/आकृति जोड़ें (वैकल्पिक):</label>
+              <input type="file" id="newQImageInput" accept="image/*" class="text-xs w-full" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="text" id="newOpt0" placeholder="विकल्प A" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+              <input type="text" id="newOpt1" placeholder="विकल्प B" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+              <input type="text" id="newOpt2" placeholder="विकल्प C" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+              <input type="text" id="newOpt3" placeholder="विकल्प D" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <select id="newQAns" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white">
+                <option value="0">सही उत्तर: विकल्प A</option>
+                <option value="1">सही उत्तर: विकल्प B</option>
+                <option value="2">सही उत्तर: विकल्प C</option>
+                <option value="3">सही उत्तर: विकल्प D</option>
+              </select>
+              <button onclick="addSingleQuestion()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs py-2 rounded-xl">प्रश्न सेव करें</button>
+            </div>
+            <input type="text" id="newQExp" placeholder="व्याख्या / हल (वैकल्पिक)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-extrabold text-sm text-slate-800">📥 JSON फ़ाइल से 100+ प्रश्न एक साथ अपलोड करें</h3>
+            <p class="text-xs text-slate-500">अपनी <code class="bg-slate-100 px-1 rounded">competition_maths_100_questions.json</code> या किसी भी प्रश्न JSON फ़ाइल को चुनें।</p>
+            <div class="border-2 border-dashed border-indigo-200 rounded-xl p-4 text-center bg-indigo-50/40">
+              <input type="file" id="jsonFileInput" accept=".json" class="text-xs w-full" />
+              <div class="flex gap-2 mt-3 justify-center">
+                <button onclick="importJsonQuestions('append')" class="bg-indigo-600 text-white font-bold text-xs px-3.5 py-2 rounded-xl">➕ मौजूदा में जोड़ें</button>
+                <button onclick="importJsonQuestions('replace')" class="bg-amber-500 text-slate-950 font-bold text-xs px-3.5 py-2 rounded-xl">🔄 पुराने बदलें</button>
+              </div>
+            </div>
+            <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+              <span class="text-xs font-bold text-slate-600">कुल प्रश्न: <span id="adminTotalQCount">0</span></span>
+              <button onclick="exportQuestionsJson()" class="bg-slate-800 text-white text-xs font-bold px-3 py-1.5 rounded-lg">⬇️ JSON डाउनलोड</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="font-extrabold text-sm text-slate-800">📋 प्रश्न सूची प्रबंधित करें</h3>
+            <input type="text" id="adminQSearch" oninput="renderAdminQuestions()" placeholder="प्रश्न या विषय खोजें..." class="border border-slate-300 rounded-xl px-3 py-1.5 text-xs" />
+          </div>
+          <div id="adminQuestionsList" class="space-y-2 max-h-80 overflow-y-auto"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUB 2: VIDEO LECTURES MANAGER -->
+      <div id="asub-videos" class="asub-section hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <h3 class="font-extrabold text-sm text-slate-800">🎬 नया वीडियो लेक्चर जोड़ें (YouTube लिंक)</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <input type="text" id="vidTitle" placeholder="क्लास का शीर्षक" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <input type="text" id="vidSubject" placeholder="विषय (जैसे: Mathematics / Reasoning / MP GK)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <input type="url" id="vidUrl" placeholder="YouTube वीडियो लिंक" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+            <select id="vidAccessCourse" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white">
+              <option value="FREE">🆓 सभी के लिए मुफ़्त (Free Class)</option>
+            </select>
+          </div>
+          <button onclick="addNewVideo()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">➕ वीडियो क्लास जोड़ें</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <h3 class="font-extrabold text-sm text-slate-800 mb-3">अपलोड किए गए वीडियो लेक्चर</h3>
+          <div id="adminVideosList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUB 3: NOTES & PDF UPLOAD -->
+      <div id="asub-notes" class="asub-section hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <h3 class="font-extrabold text-sm text-slate-800">📤 नया स्टडी नोट, इमेज या PDF अपलोड करें</h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+            <input type="text" id="noteTitle" placeholder="शीर्षक" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <input type="text" id="noteSubject" placeholder="विषय" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <select id="noteAccessCourse" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold bg-white">
+              <option value="FREE">🆓 सभी के लिए मुफ़्त (Free)</option>
+            </select>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 pt-2">
+            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+              <label class="block text-xs font-extrabold text-indigo-700 mb-1">विकल्प 1: PDF या इमेज फ़ाइल चुनें</label>
+              <input type="file" id="notePdfFile" accept="application/pdf,image/*" class="text-xs w-full" />
+            </div>
+            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+              <label class="block text-xs font-extrabold text-emerald-700 mb-1">विकल्प 2: Google Drive / Web PDF लिंक</label>
+              <input type="url" id="noteDriveLink" placeholder="https://drive.google.com/..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white" />
+            </div>
+            <div class="border border-slate-200 rounded-xl p-3 bg-slate-50">
+              <label class="block text-xs font-extrabold text-amber-700 mb-1">विकल्प 3: सीधे टेक्स्ट नोट्स लिखें</label>
+              <textarea id="noteTextBody" rows="2" placeholder="महत्वपूर्ण फ़ॉर्मूले या नोट्स यहाँ लिखें..." class="w-full border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs bg-white"></textarea>
+            </div>
+          </div>
+
+          <button onclick="saveAdminNote()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">
+            ✅ नोट / PDF प्रकाशित करें
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <h3 class="font-extrabold text-sm text-slate-800 mb-3">📚 अपलोड किए गए सभी नोट्स व PDF</h3>
+          <div id="adminNotesList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUB 4: COURSES MANAGER -->
+      <div id="asub-courses" class="asub-section hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <h3 class="font-extrabold text-sm text-slate-800">🎓 नया कोर्स / पेड बैच बनाएं</h3>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+            <input type="text" id="courseTitle" placeholder="कोर्स का नाम" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-semibold" />
+            <input type="text" id="courseValidity" placeholder="वैधता (जैसे: 6 महीने / 1 वर्ष)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+            <input type="number" id="courseMrp" placeholder="असली कीमत MRP (₹)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+            <input type="number" id="coursePrice" placeholder="ऑफ़र कीमत Selling Price (₹)" class="border border-slate-300 rounded-xl px-3 py-2 text-xs font-bold" />
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">🖼️ कोर्स का थंबनेल / पोस्टर इमेज (वैकल्पिक):</label>
+            <input type="file" id="courseImgInput" accept="image/*" class="text-xs w-full" />
+          </div>
+          <textarea id="courseDesc" rows="2" placeholder="कोर्स की विशेषताएँ..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs"></textarea>
+          <button onclick="addNewCourse()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">➕ कोर्स जोड़ें</button>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <h3 class="font-extrabold text-sm text-slate-800 mb-3">उपलब्ध कोर्सेज</h3>
+          <div id="adminCoursesList" class="space-y-2"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUB 5: PAYMENT APPROVALS -->
+      <div id="asub-payments" class="asub-section hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <h3 class="font-extrabold text-sm text-slate-800 mb-1">💳 छात्र पेमेंट रिक्वेस्ट (UTR वेरिफिकेशन)</h3>
+          <p class="text-xs text-slate-500 mb-3">अपनी UPI ऐप (<span class="font-bold text-indigo-600" id="adminUpiShow">Pankaj97555@ybl</span>) में UTR नंबर चेक करके कोर्स अनलॉक करें।</p>
+          <div id="adminPaymentsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUB 6: LOGO & IMAGE BRANDING -->
+      <div id="asub-branding" class="asub-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-extrabold text-sm text-slate-800">🖼️ ऐप का लोगो व मोबाइल होम स्क्रीन आइकन बदलें</h3>
+            <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-xl border border-slate-200">
+              <div class="w-16 h-16 rounded-2xl bg-slate-900 text-amber-400 font-extrabold text-2xl flex items-center justify-center overflow-hidden shrink-0 border border-slate-300">
+                <img id="adminPreviewLogo" src="" alt="Preview" class="hidden w-full h-full object-cover" />
+                <span id="adminPreviewLetter">V</span>
+              </div>
+              <div class="flex-1 space-y-2">
+                <input type="file" id="appLogoFileInput" accept="image/*" onchange="handleAppLogoUpload(event)" class="text-xs w-full" />
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="downloadPngIcon(192)" class="bg-emerald-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">⬇️ icon-192.png</button>
+                  <button onclick="downloadPngIcon(512)" class="bg-indigo-600 text-white text-[11px] font-bold px-2.5 py-1 rounded-lg">⬇️ icon-512.png</button>
+                  <button onclick="resetAppLogo()" class="bg-rose-50 text-rose-700 border border-rose-200 text-[11px] font-bold px-2.5 py-1 rounded-lg">रीसेट करें</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-extrabold text-sm text-slate-800">🏫 कोचिंग बैनर / डायरेक्टर फ़ोटो जोड़ें</h3>
+            <div class="border-2 border-dashed border-slate-200 rounded-xl p-4 bg-slate-50 text-center space-y-2">
+              <img id="adminPreviewBanner" src="" alt="Banner Preview" class="hidden max-h-28 mx-auto rounded-xl object-cover border border-slate-300" />
+              <input type="file" id="heroBannerFileInput" accept="image/*" onchange="handleHeroBannerUpload(event)" class="text-xs w-full" />
+              <button onclick="removeHeroBanner()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-bold px-3 py-1 rounded-lg">बैनर इमेज हटाएं</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUB 7: STUDENT DOUBTS -->
+      <div id="asub-doubts" class="asub-section hidden space-y-4">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4">
+          <h3 class="font-extrabold text-sm text-slate-800 mb-3">💬 छात्रों द्वारा पूछे गए संदेह (Doubts)</h3>
+          <div id="adminDoubtsList" class="space-y-2.5"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN SUB 8: FIREBASE CLOUD SYNC & SETTINGS -->
+      <div id="asub-settings" class="asub-section hidden space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-extrabold text-sm text-slate-800">🔧 UPI, नोटिस व सुरक्षा सेटिंग्स</h3>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">आपकी UPI ID</label>
+              <input type="text" id="settingUpiId" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">होम स्क्रीन सूचना पट्टी (Notice Ticker)</label>
+              <input type="text" id="settingNotice" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Admin PIN बदलें</label>
+              <input type="text" id="settingAdminPin" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono" />
+            </div>
+            <button onclick="saveAdminSettings()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs px-5 py-2.5 rounded-xl">💾 सेटिंग्स सेव करें</button>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <h3 class="font-extrabold text-sm text-indigo-700">☁️ लाइव मल्टी-स्टूडेंट क्लाउड सिंक (Firebase REST URL)</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              यदि आप चाहते हैं कि आपके जोड़े गए प्रश्न, वीडियो और कोर्स <b>सभी छात्रों के मोबाइल पर अपने आप लाइव अपडेट हों</b>, तो अपने फ्री Firebase Realtime Database का URL नीचे डालें:
+            </p>
+            <input type="url" id="settingFirebaseUrl" placeholder="https://victor-academy-default-rtdb.firebaseio.com" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono" />
+            <div class="flex flex-wrap gap-2">
+              <button onclick="saveFirebaseSyncUrl()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs px-4 py-2 rounded-xl">☁️ कनेक्ट व सिंक करें</button>
+              <button onclick="pushAllToCloud()" class="bg-slate-800 hover:bg-slate-900 text-amber-300 font-bold text-xs px-4 py-2 rounded-xl">⬆️ सारा डेटा क्लाउड पर भेजें</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOBILE BOTTOM NAVIGATION BAR -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 flex justify-around py-1.5 shadow-lg">
+    <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center text-[11px] font-bold text-indigo-600 px-2 py-1">
+      <span class="text-base">🏠</span>टेस्ट
+    </button>
+    <button onclick="switchTab('courses')" data-nav="courses" class="nav-btn flex flex-col items-center text-[11px] font-semibold text-slate-500 px-2 py-1">
+      <span class="text-base">🎓</span>बैच/वीडियो
+    </button>
+    <button onclick="switchTab('notes')" data-nav="notes" class="nav-btn flex flex-col items-center text-[11px] font-semibold text-slate-500 px-2 py-1">
+      <span class="text-base">📚</span>PDF/सूत्र
+    </button>
+    <button onclick="switchTab('leaderboard')" data-nav="leaderboard" class="nav-btn flex flex-col items-center text-[11px] font-semibold text-slate-500 px-2 py-1">
+      <span class="text-base">🏆</span>रैंक
+    </button>
+    <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn flex flex-col items-center text-[11px] font-semibold text-slate-500 px-2 py-1">
+      <span class="text-base">👤</span>प्रोफ़ाइल
+    </button>
+  </nav>
+
+  <!-- MODALS -->
+  <div id="adminPinModal" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl animate-fade">
+      <div class="flex justify-between items-center mb-3">
+        <h3 class="font-extrabold text-base text-slate-900">🔒 Admin सुरक्षा जांच</h3>
+        <button onclick="closeModal('adminPinModal')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">Victor Academy Admin Panel खोलने के लिए PIN दर्ज करें।</p>
+      <input type="password" id="adminPinInput" placeholder="Admin PIN दर्ज करें" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-mono mb-3" />
+      <button onclick="verifyAdminPin()" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-sm py-2.5 rounded-xl">अनलॉक करें</button>
+    </div>
+  </div>
+
+  <div id="paymentModal" class="hidden fixed inset-0 bg-slate-950/75 z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl animate-fade">
+      <div class="flex justify-between items-center pb-2 border-b border-slate-100">
+        <h3 class="font-extrabold text-base text-slate-900">💳 कोर्स पेमेंट (UPI / QR)</h3>
+        <button onclick="closeModal('paymentModal')" class="text-slate-400 hover:text-slate-700 font-bold">✕</button>
+      </div>
+      <div class="mt-3 text-center">
+        <p id="payCourseName" class="font-bold text-sm text-indigo-700"></p>
+        <p class="text-2xl font-extrabold text-slate-900 mt-0.5">₹<span id="payAmount">0</span></p>
+        <p id="coinDiscountNote" class="hidden text-[11px] font-bold text-emerald-600 mt-0.5"></p>
+        <div class="my-3 bg-slate-50 border border-slate-200 rounded-2xl p-3 inline-block">
+          <img id="upiQrImg" src="" alt="UPI QR Code" class="w-44 h-44 mx-auto rounded-lg" />
+          <p class="text-[11px] text-slate-500 mt-1.5">PhonePe / GPay / Paytm से स्कैन करें</p>
+        </div>
+        <div class="flex items-center justify-center gap-2 bg-indigo-50 border border-indigo-200 rounded-xl px-3 py-2 text-xs">
+          <span class="font-bold text-slate-700">UPI ID:</span>
+          <span id="payUpiDisplay" class="font-mono font-extrabold text-indigo-700">Pankaj97555@ybl</span>
+          <button onclick="copyUpiId()" class="bg-indigo-600 text-white font-bold px-2 py-1 rounded text-[11px]">Copy</button>
+        </div>
+        <a id="directUpiPayLink" href="#" class="mt-2.5 block w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl">
+          📲 सीधे UPI ऐप से पेमेंट करें
+        </a>
+      </div>
+      <form onsubmit="submitPaymentUtr(event)" class="mt-4 pt-3 border-t border-slate-100 space-y-2.5">
+        <p class="text-xs font-bold text-slate-700">पेमेंट के बाद 12-अंकों का UTR / Ref No. दर्ज करें:</p>
+        <input type="text" id="utrInput" required minlength="8" maxlength="20" placeholder="उदा. 432198765432" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-mono" />
+        <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-amber-400 font-extrabold text-xs py-3 rounded-xl">
+          ✅ UTR सबमिट करें (अनलॉक रिक्वेस्ट)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="noteViewerModal" class="hidden fixed inset-0 bg-slate-950/80 z-50 flex items-center justify-center p-2 md:p-4">
+    <div class="bg-white rounded-2xl max-w-4xl w-full h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="bg-slate-900 text-white px-4 py-3 flex items-center justify-between gap-2">
+        <div>
+          <h3 id="viewerTitle" class="font-bold text-sm md:text-base truncate">Viewer</h3>
+          <p id="viewerSub" class="text-[11px] text-slate-400"></p>
+        </div>
+        <div class="flex items-center gap-2">
+          <a id="viewerDownloadBtn" href="#" download="Victor_Academy_Notes.pdf" class="hidden bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold px-3 py-1.5 rounded-lg">⬇️ डाउनलोड</a>
+          <button onclick="closeNoteViewer()" class="bg-slate-800 hover:bg-slate-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg">✕ बंद करें</button>
+        </div>
+      </div>
+      <div id="viewerContentArea" class="flex-1 bg-slate-100 overflow-y-auto p-3 md:p-5"></div>
+    </div>
+  </div>
+
+  <div id="doubtModal" class="hidden fixed inset-0 bg-slate-950/70 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl">
+      <div class="flex justify-between items-center mb-2">
+        <h3 class="font-extrabold text-base text-slate-900">💬 प्रश्न पर Doubt पूछें</h3>
+        <button onclick="closeModal('doubtModal')" class="text-slate-400 font-bold">✕</button>
+      </div>
+      <p id="doubtQPreview" class="text-xs bg-slate-50 p-2.5 rounded-xl border border-slate-200 text-slate-700 mb-3"></p>
+      <textarea id="doubtInputText" rows="3" placeholder="अपना सवाल या संदेह यहाँ लिखें..." class="w-full border border-slate-300 rounded-xl p-3 text-xs mb-3"></textarea>
+      <button onclick="submitDoubt()" class="w-full bg-indigo-600 text-white font-bold text-xs py-2.5 rounded-xl">सबमिट करें</button>
+    </div>
+  </div>
+
+  <div id="installHelpModal" class="hidden fixed inset-0 bg-slate-950/75 z-50 flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex justify-between items-center">
+        <h3 class="font-extrabold text-base text-slate-900">📲 मोबाइल में ऐप कैसे डाउनलोड करें?</h3>
+        <button onclick="closeModal('installHelpModal')" class="text-slate-400 font-bold">✕</button>
+      </div>
+      <div class="text-xs text-slate-600 space-y-2.5 leading-relaxed">
+        <p class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl text-amber-900 font-medium">
+          पहले इस <b>index.html</b> फ़ाइल को <b>Netlify Drop (app.netlify.com/drop)</b> या <b>GitHub Pages</b> पर अपलोड करके लिंक खोलें।
+        </p>
+        <p><b>Android (Chrome ब्राउज़र में):</b><br>1. ऐप का लिंक Chrome में खोलें।<br>2. ऊपर दाएँ कोने में <b>⋮ (तीन डॉट)</b> पर टैप करें।<br>3. <b>"Install app"</b> या <b>"Add to Home screen"</b> चुनें।</p>
+        <p><b>iPhone (Safari ब्राउज़र में):</b><br>1. नीचे <b>Share (⬆️)</b> बटन पर टैप करें।<br>2. <b>"Add to Home Screen"</b> चुनें।</p>
+      </div>
+      <button onclick="closeModal('installHelpModal')" class="w-full bg-slate-900 text-white font-bold text-xs py-2.5 rounded-xl">समझ गया</button>
+    </div>
+  </div>
+
+  <div id="toast" class="hidden fixed bottom-20 md:bottom-6 right-4 bg-slate-900 text-white text-xs font-bold px-4 py-3 rounded-xl shadow-xl z-50 border border-slate-700"></div>
+
+  <script>
+    function compressImageToDataUrl(file, maxSize = 512) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const canvas = document.createElement("canvas");
+            let w = img.width, h = img.height;
+            if (w > maxSize || h > maxSize) {
+              if (w > h) { h = Math.round((h * maxSize) / w); w = maxSize; }
+              else { w = Math.round((w * maxSize) / h); h = maxSize; }
+            }
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/png", 0.9));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    const DEFAULT_SVG_ICON = "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'><rect width='192' height='192' rx='40' fill='%230f172a'/><text x='96' y='132' font-size='110' font-weight='bold' font-family='sans-serif' fill='%23fbbf24' text-anchor='middle'>V</text></svg>";
+
+    function applyAppBranding() {
+      const logoData = appSettings.logoDataUrl || "";
+      const bannerData = appSettings.bannerDataUrl || "";
+      const iconHref = logoData || DEFAULT_SVG_ICON;
+      const iconType = logoData ? "image/png" : "image/svg+xml";
+
+      document.getElementById("faviconLink").href = iconHref;
+      document.getElementById("faviconLink").type = iconType;
+      document.getElementById("appleTouchIconLink").href = iconHref;
+
+      const manifest = {
+        name: "Victor Academy - Study & Mock Test",
+        short_name: "Victor Academy",
+        start_url: ".",
+        display: "standalone",
+        background_color: "#0f172a",
+        theme_color: "#0f172a",
+        icons: [
+          { src: iconHref, sizes: "192x192", type: iconType },
+          { src: iconHref, sizes: "512x512", type: iconType }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/json" });
+      document.getElementById("pwa-manifest").href = URL.createObjectURL(blob);
+
+      const headerImg = document.getElementById("headerLogoImg");
+      const headerLet = document.getElementById("headerLogoLetter");
+      const authImg = document.getElementById("authLogoImg");
+      const authLet = document.getElementById("authLogoLetter");
+      const adminPrev = document.getElementById("adminPreviewLogo");
+      const adminLet = document.getElementById("adminPreviewLetter");
+
+      if (logoData) {
+        [headerImg, authImg, adminPrev].forEach(el => { if (el) { el.src = logoData; el.classList.remove("hidden"); } });
+        [headerLet, authLet, adminLet].forEach(el => { if (el) el.classList.add("hidden"); });
+      } else {
+        [headerImg, authImg, adminPrev].forEach(el => { if (el) el.classList.add("hidden"); });
+        [headerLet, authLet, adminLet].forEach(el => { if (el) el.classList.remove("hidden"); });
+      }
+
+      const heroImg = document.getElementById("heroBannerImg");
+      const adminBanner = document.getElementById("adminPreviewBanner");
+      if (bannerData) {
+        if (heroImg) { heroImg.src = bannerData; heroImg.classList.remove("hidden"); }
+        if (adminBanner) { adminBanner.src = bannerData; adminBanner.classList.remove("hidden"); }
+      } else {
+        if (heroImg) heroImg.classList.add("hidden");
+        if (adminBanner) adminBanner.classList.add("hidden");
+      }
+    }
+
+    let deferredPrompt = null;
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById("installBtn");
+      btn.classList.remove("hidden");
+      btn.classList.add("flex");
+    });
+
+    async function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        openInstallHelp();
+      }
+    }
+
+    const DB_NAME = "VictorAcademyDB";
+    const STORE_NAME = "pdfs";
+    let idb = null;
+
+    function initIndexedDB() {
+      return new Promise((resolve) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) db.createObjectStore(STORE_NAME);
+        };
+        req.onsuccess = (e) => { idb = e.target.result; resolve(); };
+        req.onerror = () => resolve();
+      });
+    }
+
+    function savePdfBlob(key, fileBlob) {
+      return new Promise((resolve, reject) => {
+        if (!idb) return reject("DB not ready");
+        const tx = idb.transaction(STORE_NAME, "readwrite");
+        tx.objectStore(STORE_NAME).put(fileBlob, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = (e) => reject(e);
+      });
+    }
+
+    function getPdfBlob(key) {
+      return new Promise((resolve) => {
+        if (!idb) return resolve(null);
+        const tx = idb.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      });
+    }
+
+    function deletePdfBlob(key) {
+      if (!idb) return;
+      const tx = idb.transaction(STORE_NAME, "readwrite");
+      tx.objectStore(STORE_NAME).delete(key);
+    }
+
+    const DEFAULT_SETTINGS = {
+      upiId: "Pankaj97555@ybl",
+      adminPin: "Marathapankaj708989",
+      notice: "Victor Academy Super App में स्वागत है! रोज़ाना डेली क्विज़ दें और XP Coins जीतें।",
+      logoDataUrl: "",
+      bannerDataUrl: "",
+      firebaseUrl: ""
+    };
+
+    const DEFAULT_QUESTIONS = [
+      { id: 1, subject: "Mathematics - Number System", question: "प्रथम 50 प्राकृत संख्याओं का योग कितना होता है?", questionEn: "What is the sum of the first 50 natural numbers?", options: ["1225", "1275", "1250", "1300"], answer: 1, explanation: "सूत्र: n(n+1)/2 = 50 × 51 / 2 = 1275", image: "" },
+      { id: 2, subject: "Mathematics - Percentage", question: "यदि A की आय B की आय से 25% अधिक है, तो B की आय A से कितने प्रतिशत कम है?", questionEn: "If A's income is 25% more than B's income, by what percent is B's income less than A's?", options: ["20%", "25%", "15%", "30%"], answer: 0, explanation: "कमी % = [25 / (100 + 25)] × 100 = 20%", image: "" },
+      { id: 3, subject: "Mathematics - Profit & Loss", question: "15 वस्तुओं का क्रय मूल्य 12 वस्तुओं के विक्रय मूल्य के बराबर है। लाभ प्रतिशत क्या होगा?", questionEn: "Cost price of 15 articles is equal to selling price of 12 articles. Find profit percentage.", options: ["20%", "25%", "15%", "30%"], answer: 1, explanation: "लाभ % = [(15 - 12) / 12] × 100 = 25%", image: "" },
+      { id: 4, subject: "Madhya Pradesh GK", question: "मध्यप्रदेश का राजकीय वृक्ष कौन-सा है?", questionEn: "Which is the state tree of Madhya Pradesh?", options: ["पीपल (Peepal)", "बरगद (Banyan)", "नीम (Neem)", "साल (Sal)"], answer: 1, explanation: "बरगद (Ficus benghalensis) मध्यप्रदेश का राजकीय वृक्ष है।", image: "" },
+      { id: 5, subject: "Reasoning", question: "श्रृंखला पूरी करें: 2, 6, 12, 20, 30, ?", questionEn: "Complete the series: 2, 6, 12, 20, 30, ?", options: ["40", "42", "44", "36"], answer: 1, explanation: "अंतर क्रमशः +4, +6, +8, +10, +12 है। अतः 30 + 12 = 42", image: "" },
+      { id: 6, subject: "Current Affairs & GK", question: "भारत का संविधान दिवस प्रतिवर्ष किस तिथि को मनाया जाता है?", questionEn: "Constitution Day of India is celebrated every year on which date?", options: ["15 अगस्त", "26 जनवरी", "26 नवंबर", "2 अक्टूबर"], answer: 2, explanation: "26 नवंबर 1949 को संविधान सभा द्वारा संविधान को अंगीकृत किया गया था।", image: "" }
+    ];
+
+    const DEFAULT_COURSES = [
+      { id: "c1", title: "MP Police Constable सम्पूर्ण बैच 2026", mrp: 999, price: 299, validity: "6 महीने", desc: "गणित, रीजनिंग, सामान्य ज्ञान व विज्ञान के फुल मॉक टेस्ट + वीडियो क्लास + सभी PDF नोट्स।", image: "" },
+      { id: "c2", title: "Maths & Reasoning फाउंडेशन स्पेशल", mrp: 799, price: 199, validity: "1 वर्ष", desc: "टॉपिक-वाइज़ प्रैक्टिस सेट, शॉर्टकट ट्रिक्स PDF, वीडियो लेक्चर और डाउट सपोर्ट।", image: "" },
+      { id: "c3", title: "फ्री डेमो बैच एवं बेसिक नोट्स पैक", mrp: 199, price: 0, validity: "Lifetime", desc: "सभी छात्रों के लिए निःशुल्क प्रैक्टिस सेट, डेमो क्लास और महत्वपूर्ण फ़ॉर्मूला शीट्स।", image: "" }
+    ];
+
+    const DEFAULT_NOTES = [
+      { id: "n1", title: "गणित के 50 महत्वपूर्ण शॉर्टकट फ़ॉर्मूले", subject: "Mathematics", courseId: "FREE", type: "text", content: "1. प्रथम n प्राकृत संख्याओं का योग = n(n+1)/2\n2. x% वृद्धि के बाद खर्च समान रखने हेतु कमी = [x/(100+x)] × 100%\n3. दो क्रमागत छूट x% और y% की एकल छूट = (x + y - xy/100)%\n4. 2 वर्ष के CI और SI का अंतर = P(R/100)²\n5. औसत चाल (समान दूरी हेतु) = 2xy / (x + y)", date: "2026-12-01" }
+    ];
+
+    const DEFAULT_VIDEOS = [
+      { id: "v1", title: "Percentage (प्रतिशत) धमाकेदार शॉर्टकट ट्रिक्स - Class 1", subject: "Mathematics", courseId: "FREE", url: "https://www.youtube.com/watch?v=dQw4w9WgXcQ", date: "2026-12-02" }
+    ];
+
+    const FLASHCARDS_DATA = [
+      { q: "प्रथम n प्राकृत संख्याओं के वर्गों का योग = ?", a: "n(n + 1)(2n + 1) / 6" },
+      { q: "2 वर्ष के चक्रवृद्धि ब्याज (CI) और साधारण ब्याज (SI) का अंतर = ?", a: "P × (R / 100)²" },
+      { q: "समबाहु त्रिभुज (Equilateral Triangle) का क्षेत्रफल = ?", a: "(√3 / 4) × भुजा²" },
+      { q: "यदि A, B से x% अधिक है, तो B, A से कितने % कम है?", a: "[x / (100 + x)] × 100%" },
+      { q: "समान दूरी अलग-अलग चाल x और y से तय करने पर औसत चाल = ?", a: "2xy / (x + y)" }
+    ];
+
+    let appSettings = { ...DEFAULT_SETTINGS, ...(JSON.parse(localStorage.getItem("va_settings")) || {}) };
+    let questionsBank = JSON.parse(localStorage.getItem("va_questions")) || DEFAULT_QUESTIONS;
+    let coursesList = JSON.parse(localStorage.getItem("va_courses")) || DEFAULT_COURSES;
+    let notesList = JSON.parse(localStorage.getItem("va_notes")) || DEFAULT_NOTES;
+    let videosList = JSON.parse(localStorage.getItem("va_videos")) || DEFAULT_VIDEOS;
+    let studentsList = JSON.parse(localStorage.getItem("va_students")) || [];
+    let currentStudent = JSON.parse(localStorage.getItem("va_current_student")) || null;
+    let paymentsList = JSON.parse(localStorage.getItem("va_payments")) || [];
+    let resultsHistory = JSON.parse(localStorage.getItem("va_results")) || [
+      { name: "अमित पटेल", exam: "MP Police Constable", subject: "Mixed Test", score: 22.5, total: 25, accuracy: 92 },
+      { name: "प्रिया शर्मा", exam: "MPPSC Pre + Mains", subject: "Mathematics", score: 20.0, total: 25, accuracy: 84 }
+    ];
+    let doubtsList = JSON.parse(localStorage.getItem("va_doubts")) || [];
+    let bookmarkedIds = JSON.parse(localStorage.getItem("va_bookmarks")) || [];
+    let isAdminUnlocked = sessionStorage.getItem("va_admin") === "1";
+    let appLang = localStorage.getItem("va_lang") || "HI";
+    let gamification = JSON.parse(localStorage.getItem("va_gamification")) || { streak: 1, coins: 50, lastActiveDate: new Date().toDateString(), qotdAnsweredDate: "" };
+
+    let examState = { questions: [], currentIdx: 0, answers: {}, status: {}, timePerQ: {}, qStartTime: 0, timerSeconds: 0, interval: null, negMark: 0.25, instantMode: false, subject: "", isDailyCapsule: false };
+    let activePayCourseId = null;
+    let activePayFinalPrice = 0;
+    let courseFilterMode = "all";
+    let authMode = "login";
+    let flashcardIdx = 0;
+
+    function saveAllData(syncCloud = true) {
+      localStorage.setItem("va_settings", JSON.stringify(appSettings));
+      localStorage.setItem("va_questions", JSON.stringify(questionsBank));
+      localStorage.setItem("va_courses", JSON.stringify(coursesList));
+      localStorage.setItem("va_notes", JSON.stringify(notesList));
+      localStorage.setItem("va_videos", JSON.stringify(videosList));
+      localStorage.setItem("va_students", JSON.stringify(studentsList));
+      localStorage.setItem("va_current_student", JSON.stringify(currentStudent));
+      localStorage.setItem("va_payments", JSON.stringify(paymentsList));
+      localStorage.setItem("va_results", JSON.stringify(resultsHistory));
+      localStorage.setItem("va_doubts", JSON.stringify(doubtsList));
+      localStorage.setItem("va_bookmarks", JSON.stringify(bookmarkedIds));
+      localStorage.setItem("va_gamification", JSON.stringify(gamification));
+
+      if (syncCloud && appSettings.firebaseUrl && isAdminUnlocked) {
+        pushAllToCloud(true);
+      }
+    }
+
+    async function pullFromCloudIfConfigured() {
+      if (!appSettings.firebaseUrl) return;
+      const base = appSettings.firebaseUrl.replace(/\/$/, "");
+      try {
+        const res = await fetch(`${base}/victor_academy.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        if (data) {
+          if (Array.isArray(data.questions) && data.questions.length) questionsBank = data.questions;
+          if (Array.isArray(data.courses) && data.courses.length) coursesList = data.courses;
+          if (Array.isArray(data.notes) && data.notes.length) notesList = data.notes;
+          if (Array.isArray(data.videos)) videosList = data.videos;
+          if (data.notice) appSettings.notice = data.notice;
+          if (data.upiId) appSettings.upiId = data.upiId;
+          saveAllData(false);
+          document.getElementById("cloudStatusBadge").textContent = "☁️ Cloud Live";
+          document.getElementById("cloudStatusBadge").className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800";
+        }
+      } catch (e) {}
+    }
+
+    async function pushAllToCloud(silent = false) {
+      if (!appSettings.firebaseUrl) {
+        if (!silent) showToast("⚠️ पहले Firebase Database URL दर्ज करें।");
+        return;
+      }
+      const base = appSettings.firebaseUrl.replace(/\/$/, "");
+      try {
+        const payload = {
+          questions: questionsBank,
+          courses: coursesList,
+          notes: notesList,
+          videos: videosList,
+          notice: appSettings.notice,
+          upiId: appSettings.upiId,
+          updatedAt: new Date().toISOString()
+        };
+        const res = await fetch(`${base}/victor_academy.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          document.getElementById("cloudStatusBadge").textContent = "☁️ Cloud Live";
+          document.getElementById("cloudStatusBadge").className = "shrink-0 text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800";
+          if (!silent) showToast("☁️ सारा डेटा क्लाउड पर लाइव अपडेट हो गया!");
+        }
+      } catch (e) {
+        if (!silent) showToast("❌ क्लाउड सिंक विफल रहा। URL जांचें।");
+      }
+    }
+
+    function saveFirebaseSyncUrl() {
+      const url = document.getElementById("settingFirebaseUrl").value.trim();
+      appSettings.firebaseUrl = url;
+      saveAllData(false);
+      if (url) pushAllToCloud(false);
+      else showToast("क्लाउड सिंक URL हटा दिया गया।");
+    }
+
+    function updateStreakAndCoins(addCoins = 0) {
+      const today = new Date().toDateString();
+      if (gamification.lastActiveDate !== today) {
+        const yesterday = new Date(Date.now() - 86400000).toDateString();
+        gamification.streak = (gamification.lastActiveDate === yesterday) ? gamification.streak + 1 : 1;
+        gamification.lastActiveDate = today;
+      }
+      gamification.coins += addCoins;
+      saveAllData(false);
+
+      ["headerStreak", "heroStreakNum", "profStreak"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = gamification.streak;
+      });
+      ["headerCoins", "heroCoinsNum", "profCoins"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = gamification.coins;
+      });
+    }
+
+    function toggleAppLanguage() {
+      appLang = appLang === "HI" ? "EN" : "HI";
+      localStorage.setItem("va_lang", appLang);
+      document.getElementById("langToggleBtn").textContent = `🌐 ${appLang}`;
+      showToast(appLang === "HI" ? "भाषा: हिंदी सक्रिय" : "Language: English Active");
+      if (!document.getElementById("tab-exam").classList.contains("hidden")) renderExamQuestion();
+      renderQotd();
+    }
+
+    function renderQotd() {
+      if (!questionsBank.length) return;
+      const dayIdx = new Date().getDate() % questionsBank.length;
+      const q = questionsBank[dayIdx];
+      const qText = (appLang === "EN" && q.questionEn) ? q.questionEn : q.question;
+      document.getElementById("qotdQuestion").textContent = qText;
+      const today = new Date().toDateString();
+      const alreadyAnswered = gamification.qotdAnsweredDate === today;
+
+      document.getElementById("qotdOptions").innerHTML = q.options.map((opt, idx) => {
+        let cls = "border-slate-200 bg-slate-50 hover:bg-indigo-50 text-slate-800";
+        if (alreadyAnswered) {
+          cls = idx === q.answer ? "border-emerald-500 bg-emerald-50 text-emerald-900 font-bold" : "border-slate-200 bg-slate-50 opacity-60";
+        }
+        return `<button onclick="answerQotd(${idx}, ${q.answer})" ${alreadyAnswered ? "disabled" : ""} class="w-full text-left px-3 py-2 rounded-xl border text-xs font-semibold transition ${cls}">${opt}</button>`;
+      }).join("");
+    }
+
+    function answerQotd(selectedIdx, correctIdx) {
+      const today = new Date().toDateString();
+      if (gamification.qotdAnsweredDate === today) return;
+      gamification.qotdAnsweredDate = today;
+      const fb = document.getElementById("qotdFeedback");
+      fb.classList.remove("hidden");
+      if (selectedIdx === correctIdx) {
+        updateStreakAndCoins(10);
+        fb.textContent = "🎉 बिल्कुल सही उत्तर! आपको +10 XP Coins मिले।";
+        fb.className = "mt-2 text-[11px] font-bold text-emerald-700 bg-emerald-50 p-2 rounded-lg";
+      } else {
+        updateStreakAndCoins(2);
+        fb.textContent = "❌ गलत उत्तर! सही जवाब हरे रंग में दिखाया गया है (+2 Coins प्रयास के लिए)।";
+        fb.className = "mt-2 text-[11px] font-bold text-rose-700 bg-rose-50 p-2 rounded-lg";
+      }
+      renderQotd();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.remove("hidden");
+      setTimeout(() => t.classList.add("hidden"), 3000);
+    }
+
+    function closeModal(id) { document.getElementById(id).classList.add("hidden"); }
+    function openInstallHelp() { document.getElementById("installHelpModal").classList.remove("hidden"); }
+
+    async function handleAppLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 512);
+        appSettings.logoDataUrl = dataUrl;
+        saveAllData(false);
+        applyAppBranding();
+        showToast("✅ ऐप का लोगो और आइकन अपडेट हो गया!");
+      } catch (err) {
+        showToast("❌ इमेज लोड करने में समस्या हुई।");
+      }
+    }
+
+    function resetAppLogo() {
+      appSettings.logoDataUrl = "";
+      saveAllData(false);
+      applyAppBranding();
+      showToast("डिफ़ॉल्ट V लोगो सेट किया गया।");
+    }
+
+    async function handleHeroBannerUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageToDataUrl(file, 800);
+        appSettings.bannerDataUrl = dataUrl;
+        saveAllData(false);
+        applyAppBranding();
+        showToast("✅ होम बैनर इमेज जुड़ गई!");
+      } catch (err) {
+        showToast("❌ बैनर इमेज लोड नहीं हो सकी।");
+      }
+    }
+
+    function removeHeroBanner() {
+      appSettings.bannerDataUrl = "";
+      saveAllData(false);
+      applyAppBranding();
+      showToast("बैनर इमेज हटा दी गई।");
+    }
+
+    function downloadPngIcon(size) {
+      const canvas = document.createElement("canvas");
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext("2d");
+
+      if (appSettings.logoDataUrl) {
+        const img = new Image();
+        img.onload = () => {
+          ctx.drawImage(img, 0, 0, size, size);
+          const a = document.createElement("a");
+          a.href = canvas.toDataURL("image/png");
+          a.download = `icon-${size}.png`;
+          a.click();
+        };
+        img.src = appSettings.logoDataUrl;
+      } else {
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, size, size);
+        ctx.fillStyle = "#fbbf24";
+        ctx.font = `bold ${Math.round(size * 0.6)}px sans-serif`;
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("V", size / 2, size / 2 + size * 0.04);
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = `icon-${size}.png`;
+        a.click();
+      }
+    }
+
+    function switchTab(tabName) {
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-" + tabName).classList.remove("hidden");
+
+      document.querySelectorAll(".nav-btn").forEach(btn => {
+        const isMatch = btn.dataset.nav === tabName;
+        if (btn.closest("nav.md\:block")) {
+          btn.classList.toggle("border-amber-400", isMatch);
+          btn.classList.toggle("text-amber-300", isMatch);
+          btn.classList.toggle("border-transparent", !isMatch);
+          btn.classList.toggle("text-slate-300", !isMatch);
+        } else {
+          btn.classList.toggle("text-indigo-600", isMatch);
+          btn.classList.toggle("text-slate-500", !isMatch);
+        }
+      });
+
+      if (tabName === "home") refreshDashboard();
+      if (tabName === "courses") { renderCourses(); populateVideoSubjects(); renderVideosList(); }
+      if (tabName === "notes") { populateNotesSubjects(); renderNotesList(); }
+      if (tabName === "leaderboard") renderLeaderboard();
+      if (tabName === "profile") renderProfileTab();
+      if (tabName === "admin") renderAdminPanel();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function refreshDashboard() {
+      document.getElementById("noticeText").textContent = appSettings.notice;
+      document.getElementById("statTotalQ").textContent = questionsBank.length;
+      document.getElementById("statTotalResources").textContent = notesList.length + videosList.length;
+      document.getElementById("bookmarkCountText").textContent = bookmarkedIds.length;
+      updateStreakAndCoins(0);
+      renderQotd();
+
+      if (currentStudent) {
+        document.getElementById("welcomeHeading").textContent = `स्वागत है, ${currentStudent.name}!`;
+        document.getElementById("studentHeaderBtn").textContent = `👤 ${currentStudent.name.split(" ")[0]}`;
+        const myTests = resultsHistory.filter(r => r.loginId === currentStudent.loginId);
+        document.getElementById("statTestsTaken").textContent = myTests.length;
+        const avg = myTests.length ? Math.round(myTests.reduce((a, b) => a + b.accuracy, 0) / myTests.length) : 0;
+        document.getElementById("statAvgAcc").textContent = avg + "%";
+      } else {
+        document.getElementById("welcomeHeading").textContent = "स्वागत है, भावी अधिकारी!";
+        document.getElementById("studentHeaderBtn").textContent = "👤 लॉगिन";
+        document.getElementById("statTestsTaken").textContent = resultsHistory.length;
+        const avg = resultsHistory.length ? Math.round(resultsHistory.reduce((a, b) => a + b.accuracy, 0) / resultsHistory.length) : 0;
+        document.getElementById("statAvgAcc").textContent = avg + "%";
+      }
+
+      const subSelect = document.getElementById("testSubject");
+      const currentVal = subSelect.value;
+      const subjects = [...new Set(questionsBank.map(q => q.subject))];
+      subSelect.innerHTML = `<option value="ALL">सभी विषय (Mixed Test - ${questionsBank.length})</option>` +
+        subjects.map(s => {
+          const cnt = questionsBank.filter(q => q.subject === s).length;
+          return `<option value="${s}">${s} (${cnt})</option>`;
+        }).join("");
+      if (subjects.includes(currentVal)) subSelect.value = currentVal;
+      updateAvailableCount();
+    }
+
+    function updateAvailableCount() {
+      const sub = document.getElementById("testSubject").value;
+      const cnt = sub === "ALL" ? questionsBank.length : questionsBank.filter(q => q.subject === sub).length;
+      document.getElementById("availableSubjectCount").textContent = `${cnt} प्रश्न`;
+    }
+
+    function startTest() {
+      const sub = document.getElementById("testSubject").value;
+      const countVal = document.getElementById("testCount").value;
+      const timeMins = parseInt(document.getElementById("testTime").value, 10);
+      const negMark = parseFloat(document.getElementById("testNegative").value);
+      const shuffle = document.getElementById("shuffleCheck").checked;
+      const instantMode = document.getElementById("instantFeedbackCheck").checked;
+
+      let pool = sub === "ALL" ? [...questionsBank] : questionsBank.filter(q => q.subject === sub);
+      if (pool.length === 0) return showToast("⚠️ इस विषय में अभी कोई प्रश्न नहीं है।");
+
+      if (shuffle) pool.sort(() => Math.random() - 0.5);
+      if (countVal !== "ALL") pool = pool.slice(0, parseInt(countVal, 10));
+
+      launchExamSession(pool, timeMins, negMark, instantMode, sub === "ALL" ? "Mixed Test" : sub, false);
+    }
+
+    function startDailyCapsule() {
+      let pool = [...questionsBank].sort(() => Math.random() - 0.5).slice(0, 10);
+      if (pool.length === 0) return showToast("⚠️ प्रश्न उपलब्ध नहीं हैं।");
+      launchExamSession(pool, 10, 0.25, false, "⚡ डेली 10 क्विज़ कैप्सूल", true);
+    }
+
+    function startBookmarkedTest() {
+      const pool = questionsBank.filter(q => bookmarkedIds.includes(q.id));
+      if (pool.length === 0) return showToast("⭐ आपने अभी कोई प्रश्न सेव नहीं किया है।");
+      launchExamSession(pool, 0, 0, true, "Saved / Tough Questions", false);
+    }
+
+    function recordCurrentQuestionTime() {
+      if (!examState.qStartTime) return;
+      const elapsed = Math.max(1, Math.round((Date.now() - examState.qStartTime) / 1000));
+      const idx = examState.currentIdx;
+      examState.timePerQ[idx] = (examState.timePerQ[idx] || 0) + elapsed;
+      examState.qStartTime = Date.now();
+    }
+
+    function launchExamSession(pool, timeMins, negMark, instantMode, subjectLabel, isDailyCapsule) {
+      if (examState.interval) clearInterval(examState.interval);
+      examState = {
+        questions: pool,
+        currentIdx: 0,
+        answers: {},
+        status: { 0: "visited" },
+        timePerQ: {},
+        qStartTime: Date.now(),
+        timerSeconds: timeMins * 60,
+        interval: null,
+        negMark,
+        instantMode,
+        subject: subjectLabel,
+        isDailyCapsule
+      };
+
+      document.getElementById("examSubjectBadge").textContent = subjectLabel;
+      document.getElementById("qTotalNum").textContent = pool.length;
+      document.getElementById("negBadge").textContent = negMark > 0 ? `-${negMark}` : "0";
+
+      const timerBox = document.getElementById("timerBox");
+      if (timeMins > 0) {
+        timerBox.classList.remove("hidden");
+        updateTimerDisplay();
+      } else {
+        timerBox.textContent = "♾️ Practice Mode";
+      }
+
+      examState.interval = setInterval(() => {
+        if (timeMins > 0) {
+          examState.timerSeconds--;
+          updateTimerDisplay();
+          if (examState.timerSeconds <= 0) {
+            clearInterval(examState.interval);
+            showToast("⏰ समय समाप्त! टेस्ट ऑटो-सबमिट हो रहा है।");
+            submitTest();
+            return;
+          }
+        }
+        const liveSec = (examState.timePerQ[examState.currentIdx] || 0) + Math.round((Date.now() - examState.qStartTime) / 1000);
+        document.getElementById("qTimeSpentBadge").textContent = `${liveSec}s`;
+      }, 1000);
+
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-exam").classList.remove("hidden");
+      renderExamQuestion();
+      renderPalette();
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(examState.timerSeconds / 60);
+      const s = examState.timerSeconds % 60;
+      document.getElementById("timerBox").textContent = `⏱️ ${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderExamQuestion() {
+      const idx = examState.currentIdx;
+      const q = examState.questions[idx];
+      if (!examState.status[idx]) examState.status[idx] = "visited";
+      examState.qStartTime = Date.now();
+
+      document.getElementById("qCurrentNum").textContent = idx + 1;
+      const displayQ = (appLang === "EN" && q.questionEn) ? q.questionEn : q.question;
+      document.getElementById("questionText").textContent = `Q${idx + 1}. ${displayQ}`;
+      document.getElementById("examLangLabel").textContent = appLang;
+
+      const qImgBox = document.getElementById("questionImageBox");
+      const qImgEl = document.getElementById("questionImageEl");
+      if (q.image) {
+        qImgEl.src = q.image;
+        qImgBox.classList.remove("hidden");
+      } else {
+        qImgBox.classList.add("hidden");
+      }
+
+      const isBookmarked = bookmarkedIds.includes(q.id);
+      const bmBtn = document.getElementById("bookmarkQBtn");
+      bmBtn.textContent = isBookmarked ? "⭐ सेव" : "☆ सेव";
+      bmBtn.className = isBookmarked
+        ? "text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 border border-amber-300"
+        : "text-xs font-bold px-2.5 py-1 rounded-lg border border-slate-200 hover:bg-amber-50";
+
+      const selectedOpt = examState.answers[idx];
+      const labels = ["A", "B", "C", "D"];
+      const optHtml = q.options.map((opt, oIdx) => {
+        let cls = "border-slate-200 bg-slate-50 hover:bg-indigo-50/60 text-slate-800";
+        if (selectedOpt !== undefined) {
+          if (examState.instantMode) {
+            if (oIdx === q.answer) cls = "border-emerald-500 bg-emerald-50 text-emerald-950 font-bold";
+            else if (oIdx === selectedOpt) cls = "border-rose-500 bg-rose-50 text-rose-950 font-bold";
+          } else if (oIdx === selectedOpt) {
+            cls = "border-indigo-600 bg-indigo-50 text-indigo-950 font-bold";
+          }
+        }
+        return `
+          <button onclick="selectOption(${oIdx})" class="w-full text-left p-3.5 rounded-xl border-2 transition flex items-center gap-3 text-sm ${cls}">
+            <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-extrabold text-xs flex items-center justify-center shrink-0">${labels[oIdx]}</span>
+            <span>${opt}</span>
+          </button>`;
+      }).join("");
+      document.getElementById("optionsContainer").innerHTML = optHtml;
+
+      const expBox = document.getElementById("instantExpBox");
+      if (examState.instantMode && selectedOpt !== undefined && q.explanation) {
+        expBox.classList.remove("hidden");
+        document.getElementById("instantExpText").textContent = q.explanation;
+      } else {
+        expBox.classList.add("hidden");
+      }
+      renderPalette();
+    }
+
+    function selectOption(oIdx) {
+      const idx = examState.currentIdx;
+      examState.answers[idx] = oIdx;
+      examState.status[idx] = "answered";
+      renderExamQuestion();
+    }
+
+    function clearResponse() {
+      const idx = examState.currentIdx;
+      delete examState.answers[idx];
+      examState.status[idx] = "visited";
+      renderExamQuestion();
+    }
+
+    function prevQuestion() {
+      if (examState.currentIdx > 0) {
+        recordCurrentQuestionTime();
+        examState.currentIdx--;
+        renderExamQuestion();
+      }
+    }
+
+    function nextQuestion() {
+      if (examState.currentIdx < examState.questions.length - 1) {
+        recordCurrentQuestionTime();
+        examState.currentIdx++;
+        renderExamQuestion();
+      }
+    }
+
+    function markForReviewAndNext() {
+      recordCurrentQuestionTime();
+      examState.status[examState.currentIdx] = "review";
+      if (examState.currentIdx < examState.questions.length - 1) examState.currentIdx++;
+      renderExamQuestion();
+    }
+
+    function jumpToQuestion(idx) {
+      recordCurrentQuestionTime();
+      examState.currentIdx = idx;
+      renderExamQuestion();
+    }
+
+    function renderPalette() {
+      const grid = document.getElementById("paletteGrid");
+      grid.innerHTML = examState.questions.map((_, i) => {
+        const st = examState.status[i];
+        let bg = "bg-slate-200 text-slate-700";
+        if (st === "answered") bg = "bg-emerald-500 text-white";
+        else if (st === "review") bg = "bg-purple-500 text-white";
+        else if (st === "visited") bg = "bg-rose-500 text-white";
+        const ring = i === examState.currentIdx ? "ring-2 ring-slate-900" : "";
+        return `<button onclick="jumpToQuestion(${i})" class="h-8 rounded-lg text-xs font-extrabold ${bg} ${ring}">${i + 1}</button>`;
+      }).join("");
+    }
+
+    function toggleBookmarkCurrent() {
+      const q = examState.questions[examState.currentIdx];
+      const pos = bookmarkedIds.indexOf(q.id);
+      if (pos >= 0) bookmarkedIds.splice(pos, 1);
+      else bookmarkedIds.push(q.id);
+      saveAllData(false);
+      renderExamQuestion();
+    }
+
+    function confirmSubmitTest() {
+      if (confirm("क्या आप वाकई टेस्ट सबमिट करना चाहते हैं?")) submitTest();
+    }
+
+    function submitTest() {
+      recordCurrentQuestionTime();
+      if (examState.interval) clearInterval(examState.interval);
+
+      let correct = 0, wrong = 0, skipped = 0, totalTimeSec = 0;
+      const topicStats = {};
+
+      examState.questions.forEach((q, i) => {
+        const ans = examState.answers[i];
+        const tSpent = examState.timePerQ[i] || 0;
+        totalTimeSec += tSpent;
+
+        if (!topicStats[q.subject]) topicStats[q.subject] = { correct: 0, total: 0 };
+        topicStats[q.subject].total++;
+
+        if (ans === undefined) skipped++;
+        else if (ans === q.answer) {
+          correct++;
+          topicStats[q.subject].correct++;
+        } else wrong++;
+      });
+
+      const score = +(correct * 1 - wrong * examState.negMark).toFixed(2);
+      const attempted = correct + wrong;
+      const accuracy = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;
+      const avgSpeed = examState.questions.length ? Math.round(totalTimeSec / examState.questions.length) : 0;
+
+      const earnedCoins = examState.isDailyCapsule ? 20 : Math.max(5, correct * 2);
+      updateStreakAndCoins(earnedCoins);
+
+      resultsHistory.unshift({
+        name: currentStudent ? currentStudent.name : "अतिथि छात्र (Guest)",
+        loginId: currentStudent ? currentStudent.loginId : "guest",
+        exam: currentStudent ? currentStudent.exam : "General",
+        subject: examState.subject,
+        score,
+        total: examState.questions.length,
+        accuracy,
+        date: new Date().toLocaleDateString("hi-IN")
+      });
+      saveAllData(false);
+
+      const betterScores = resultsHistory.filter(r => r.score > score).length;
+      const rank = betterScores + 1;
+      const percentile = resultsHistory.length > 1
+        ? Math.max(10, Math.round(((resultsHistory.length - rank) / (resultsHistory.length - 1)) * 100))
+        : 98;
+
+      document.getElementById("resFinalScore").textContent = `${score} / ${examState.questions.length}`;
+      document.getElementById("resStudentMeta").textContent = `${currentStudent ? currentStudent.name : "Guest"} • विषय: ${examState.subject} • अर्जित: +${earnedCoins} 🪙`;
+      document.getElementById("resRank").textContent = `#${rank} / ${resultsHistory.length}`;
+      document.getElementById("resPercentile").textContent = `${percentile}%ile`;
+      document.getElementById("resCorrect").textContent = correct;
+      document.getElementById("resWrong").textContent = wrong;
+      document.getElementById("resAccuracy").textContent = accuracy + "%";
+      document.getElementById("resAvgSpeed").textContent = `${avgSpeed}s/Q`;
+
+      document.getElementById("topicBreakdownList").innerHTML = Object.entries(topicStats).map(([sub, st]) => {
+        const pct = Math.round((st.correct / st.total) * 100);
+        const tag = pct >= 75
+          ? `<span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded text-[10px] font-bold">💪 मजबूत (Strong)</span>`
+          : pct >= 45
+            ? `<span class="text-amber-700 bg-amber-100 px-2 py-0.5 rounded text-[10px] font-bold">⚡ औसत (Average)</span>`
+            : `<span class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded text-[10px] font-bold">⚠️ सुधार ज़रूरी (Weak)</span>`;
+        const barColor = pct >= 75 ? "bg-emerald-500" : pct >= 45 ? "bg-amber-500" : "bg-rose-500";
+        return `
+          <div class="bg-white p-2.5 rounded-xl border border-slate-200 text-xs">
+            <div class="flex justify-between items-center mb-1">
+              <span class="font-bold text-slate-800">${sub} (${st.correct}/${st.total})</span>
+              ${tag}
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="${barColor} h-full" style="width: ${pct}%"></div>
+            </div>
+          </div>`;
+      }).join("");
+
+      const labels = ["A", "B", "C", "D"];
+      document.getElementById("solutionsList").innerHTML = examState.questions.map((q, i) => {
+        const userAns = examState.answers[i];
+        const isCorrect = userAns === q.answer;
+        const tSpent = examState.timePerQ[i] || 0;
+        const badge = userAns === undefined
+          ? `<span class="text-slate-600 bg-slate-100 px-2 py-0.5 rounded font-bold">छोड़ा गया (${tSpent}s)</span>`
+          : isCorrect
+            ? `<span class="text-emerald-700 bg-emerald-100 px-2 py-0.5 rounded font-bold">सही (+1 • ${tSpent}s)</span>`
+            : `<span class="text-rose-700 bg-rose-100 px-2 py-0.5 rounded font-bold">गलत (-${examState.negMark} • ${tSpent}s)</span>`;
+        return `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 text-xs md:text-sm space-y-1.5">
+            <div class="flex justify-between items-start gap-2">
+              <p class="font-bold text-slate-900">Q${i + 1}. ${q.question}</p>
+              ${badge}
+            </div>
+            ${q.image ? `<img src="${q.image}" class="max-h-40 rounded-lg border border-slate-200" />` : ""}
+            <p class="text-emerald-700 font-bold">✅ सही उत्तर: (${labels[q.answer]}) ${q.options[q.answer]}</p>
+            ${userAns !== undefined && !isCorrect ? `<p class="text-rose-600 font-semibold">❌ आपका उत्तर: (${labels[userAns]}) ${q.options[userAns]}</p>` : ""}
+            ${q.explanation ? `<p class="text-slate-600 bg-white p-2 rounded-lg border border-slate-200">💡 <b>हल:</b> ${q.explanation}</p>` : ""}
+          </div>`;
+      }).join("");
+
+      document.querySelectorAll(".tab-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("tab-result").classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function getStudentEnrollmentStatus(courseId) {
+      const course = coursesList.find(c => c.id === courseId);
+      if (course && Number(course.price) === 0) return "approved";
+      if (!currentStudent) return "none";
+      const rec = paymentsList.find(p => p.studentId === currentStudent.loginId && p.courseId === courseId);
+      return rec ? rec.status : "none";
+    }
+
+    function filterCourses(mode) {
+      courseFilterMode = mode;
+      document.getElementById("courseFilterAll").className = mode === "all" ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white" : "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600";
+      document.getElementById("courseFilterMy").className = mode === "my" ? "px-3 py-1.5 rounded-lg text-xs font-bold bg-indigo-600 text-white" : "px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600";
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const grid = document.getElementById("coursesGrid");
+      let list = coursesList;
+      if (courseFilterMode === "my") list = coursesList.filter(c => getStudentEnrollmentStatus(c.id) === "approved");
+
+      if (list.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">कोई बैच उपलब्ध नहीं है।</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(c => {
+        const status = getStudentEnrollmentStatus(c.id);
+        const isFree = Number(c.price) === 0;
+        let actionBtn = "";
+        if (status === "approved") {
+          actionBtn = `<button onclick="switchTab('notes')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-2.5 rounded-xl">✅ अनलॉक है • नोट्स व क्लास खोलें</button>`;
+        } else if (status === "pending") {
+          actionBtn = `<button disabled class="w-full bg-amber-100 text-amber-800 border border-amber-300 font-extrabold text-xs py-2.5 rounded-xl">⏳ पेमेंट वेरिफिकेशन पेंडिंग</button>`;
+        } else {
+          actionBtn = `<button onclick="openPaymentModal('${c.id}')" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs py-2.5 rounded-xl shadow">🛒 बैच जॉइन करें (₹${c.price})</button>`;
+        }
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col justify-between">
+            <div>
+              ${c.image ? `<img src="${c.image}" alt="${c.title}" class="w-full h-36 object-cover border-b border-slate-100" />` : ""}
+              <div class="p-4">
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="bg-indigo-50 text-indigo-700 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full">वैधता: ${c.validity}</span>
+                  ${isFree ? `<span class="bg-emerald-100 text-emerald-800 text-[11px] font-extrabold px-2 py-0.5 rounded">FREE</span>` : `<span class="bg-amber-100 text-amber-900 text-[11px] font-extrabold px-2 py-0.5 rounded">LIVE + VOD</span>`}
+                </div>
+                <h3 class="font-extrabold text-base text-slate-900">${c.title}</h3>
+                <p class="text-xs text-slate-600 mt-1.5 leading-relaxed">${c.desc}</p>
+              </div>
+            </div>
+            <div class="px-4 pb-4 pt-3 border-t border-slate-100">
+              <div class="flex items-baseline gap-2 mb-3">
+                <span class="text-xl font-extrabold text-slate-900">${isFree ? "निःशुल्क" : "₹" + c.price}</span>
+                ${c.mrp > c.price ? `<span class="text-xs text-slate-400 line-through">₹${c.mrp}</span>` : ""}
+              </div>
+              ${actionBtn}
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function populateVideoSubjects() {
+      const sel = document.getElementById("videoSubjectFilter");
+      const subs = [...new Set(videosList.map(v => v.subject))];
+      sel.innerHTML = `<option value="ALL">सभी विषय (${videosList.length})</option>` +
+        subs.map(s => `<option value="${s}">${s}</option>`).join("");
+    }
+
+    function getYoutubeEmbedUrl(url) {
+      try {
+        if (url.includes("youtu.be/")) {
+          const id = url.split("youtu.be/")[1].split(/[?&]/)[0];
+          return `https://www.youtube.com/embed/${id}`;
+        }
+        if (url.includes("watch?v=")) {
+          const id = url.split("watch?v=")[1].split("&")[0];
+          return `https://www.youtube.com/embed/${id}`;
+        }
+        if (url.includes("/shorts/")) {
+          const id = url.split("/shorts/")[1].split(/[?&]/)[0];
+          return `https://www.youtube.com/embed/${id}`;
+        }
+      } catch (e) {}
+      return url;
+    }
+
+    function renderVideosList() {
+      const sub = document.getElementById("videoSubjectFilter").value;
+      const grid = document.getElementById("videosGrid");
+      const filtered = sub === "ALL" ? videosList : videosList.filter(v => v.subject === sub);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center text-xs text-slate-500 py-4">अभी कोई वीडियो लेक्चर उपलब्ध नहीं है।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(v => {
+        const isLocked = v.courseId !== "FREE" && getStudentEnrollmentStatus(v.courseId) !== "approved";
+        return `
+          <div class="border border-slate-200 rounded-xl p-3.5 bg-slate-50/70 flex flex-col justify-between gap-2.5">
+            <div>
+              <div class="flex justify-between items-center mb-1">
+                <span class="text-[10px] font-bold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">${v.subject}</span>
+                <span class="text-[10px] font-bold ${isLocked ? "text-amber-700" : "text-emerald-700"}">${isLocked ? "🔒 Paid Batch" : "▶️ Free Class"}</span>
+              </div>
+              <h4 class="font-bold text-xs md:text-sm text-slate-900">${v.title}</h4>
+            </div>
+            ${isLocked
+              ? `<button onclick="window.scrollTo({top:0,behavior:'smooth'})" class="w-full bg-amber-400 text-slate-950 font-bold text-xs py-2 rounded-lg">🔒 बैच खरीदकर देखें</button>`
+              : `<button onclick="openVideoPlayer('${v.id}')" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs py-2 rounded-lg">▶️ क्लास वीडियो चलाएं</button>`}
+          </div>`;
+      }).join("");
+    }
+
+    function openVideoPlayer(vidId) {
+      const vid = videosList.find(v => v.id === vidId);
+      if (!vid) return;
+      document.getElementById("viewerTitle").textContent = vid.title;
+      document.getElementById("viewerSub").textContent = `विषय: ${vid.subject} • Victor Academy Video Class`;
+      document.getElementById("viewerDownloadBtn").classList.add("hidden");
+      const embed = getYoutubeEmbedUrl(vid.url);
+      document.getElementById("viewerContentArea").innerHTML = `
+        <div class="w-full h-full flex flex-col justify-center">
+          <iframe src="${embed}" class="w-full h-full rounded-xl border border-slate-300 bg-black" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>`;
+      document.getElementById("noteViewerModal").classList.remove("hidden");
+    }
+
+    function openPaymentModal(courseId) {
+      if (!currentStudent) {
+        showToast("👤 कोर्स खरीदने के लिए पहले स्टूडेंट लॉगिन करें।");
+        switchTab("profile");
+        return;
+      }
+      const course = coursesList.find(c => c.id === courseId);
+      if (!course) return;
+      activePayCourseId = courseId;
+
+      let discount = 0;
+      if (gamification.coins >= 50 && course.price >= 99) discount = 20;
+      activePayFinalPrice = Math.max(1, course.price - discount);
+
+      document.getElementById("payCourseName").textContent = course.title;
+      document.getElementById("payAmount").textContent = activePayFinalPrice;
+      const noteEl = document.getElementById("coinDiscountNote");
+      if (discount > 0) {
+        noteEl.textContent = `🪙 आपके XP Coins से ₹${discount} की विशेष छूट लागू!`;
+        noteEl.classList.remove("hidden");
+      } else {
+        noteEl.classList.add("hidden");
+      }
+
+      document.getElementById("payUpiDisplay").textContent = appSettings.upiId;
+      const upiUrl = `upi://pay?pa=${encodeURIComponent(appSettings.upiId)}&pn=${encodeURIComponent("Victor Academy")}&am=${activePayFinalPrice}&cu=INR&tn=${encodeURIComponent(course.title)}`;
+      document.getElementById("directUpiPayLink").href = upiUrl;
+      document.getElementById("upiQrImg").src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=${encodeURIComponent(upiUrl)}`;
+      document.getElementById("utrInput").value = "";
+      document.getElementById("paymentModal").classList.remove("hidden");
+    }
+
+    function copyUpiId() {
+      navigator.clipboard.writeText(appSettings.upiId);
+      showToast("📋 UPI ID कॉपी हो गई: " + appSettings.upiId);
+    }
+
+    function submitPaymentUtr(e) {
+      e.preventDefault();
+      const utr = document.getElementById("utrInput").value.trim();
+      const course = coursesList.find(c => c.id === activePayCourseId);
+      if (!course || !currentStudent) return;
+
+      paymentsList.unshift({
+        id: "pay_" + Date.now(),
+        studentId: currentStudent.loginId,
+        studentName: currentStudent.name,
+        studentMobile: currentStudent.mobile || currentStudent.loginId,
+        courseId: course.id,
+        courseTitle: course.title,
+        amount: activePayFinalPrice,
+        utr,
+        status: "pending",
+        date: new Date().toLocaleString("hi-IN")
+      });
+      saveAllData(false);
+      closeModal("paymentModal");
+      renderCourses();
+      showToast("✅ UTR सबमिट हो गया! Admin अप्रूवल के बाद कोर्स अनलॉक हो जाएगा।");
+    }
+
+    function flipFlashcard() {
+      document.getElementById("flashcardBack").classList.toggle("hidden");
+    }
+
+    function nextFlashcard() {
+      flashcardIdx = (flashcardIdx + 1) % FLASHCARDS_DATA.length;
+      document.getElementById("flashcardFront").textContent = FLASHCARDS_DATA[flashcardIdx].q;
+      const back = document.getElementById("flashcardBack");
+      back.textContent = "उत्तर: " + FLASHCARDS_DATA[flashcardIdx].a;
+      back.classList.add("hidden");
+    }
+
+    function populateNotesSubjects() {
+      const sel = document.getElementById("notesSubjectFilter");
+      const subs = [...new Set(notesList.map(n => n.subject))];
+      sel.innerHTML = `<option value="ALL">सभी विषय (${notesList.length})</option>` +
+        subs.map(s => `<option value="${s}">${s}</option>`).join("");
+    }
+
+    function renderNotesList() {
+      const sub = document.getElementById("notesSubjectFilter").value;
+      const query = document.getElementById("notesSearchInput").value.toLowerCase();
+      const grid = document.getElementById("notesGrid");
+
+      const filtered = notesList.filter(n => {
+        const matchSub = sub === "ALL" || n.subject === sub;
+        const matchQ = n.title.toLowerCase().includes(query) || n.subject.toLowerCase().includes(query);
+        return matchSub && matchQ;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full bg-white p-8 rounded-2xl border border-slate-200 text-center text-sm text-slate-500">कोई नोट्स या PDF नहीं मिले।</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(n => {
+        const isLocked = n.courseId !== "FREE" && getStudentEnrollmentStatus(n.courseId) !== "approved";
+        const typeLabel = n.type === "pdf_file" ? "📄 PDF फ़ाइल" : n.type === "image_file" ? "🖼️ इमेज नोट्स" : n.type === "pdf_link" ? "🔗 Drive PDF" : "📝 क्लास नोट्स";
+        const courseObj = coursesList.find(c => c.id === n.courseId);
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 flex flex-col justify-between gap-3">
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="bg-indigo-50 text-indigo-700 text-[11px] font-bold px-2.5 py-0.5 rounded-full">${n.subject}</span>
+                <span class="text-[11px] font-bold ${isLocked ? "text-amber-700 bg-amber-100" : "text-emerald-700 bg-emerald-100"} px-2 py-0.5 rounded">
+                  ${isLocked ? `🔒 ${courseObj ? courseObj.title : "Paid"}` : typeLabel}
+                </span>
+              </div>
+              <h3 class="font-extrabold text-sm md:text-base text-slate-900">${n.title}</h3>
+              <p class="text-[11px] text-slate-400 mt-1">अपलोड तिथि: ${n.date || "हाल ही में"}</p>
+            </div>
+            <div>
+              ${isLocked
+                ? `<button onclick="switchTab('courses')" class="w-full bg-amber-400 hover:bg-amber-500 text-slate-950 font-extrabold text-xs py-2 rounded-xl">🔒 अनलॉक करने के लिए कोर्स खरीदें</button>`
+                : `<button onclick="openNoteViewer('${n.id}')" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs py-2.5 rounded-xl">📖 पढ़ें / खोलें</button>`
+              }
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    async function openNoteViewer(noteId) {
+      const note = notesList.find(n => n.id === noteId);
+      if (!note) return;
+
+      document.getElementById("viewerTitle").textContent = note.title;
+      document.getElementById("viewerSub").textContent = `विषय: ${note.subject}`;
+      const area = document.getElementById("viewerContentArea");
+      const dlBtn = document.getElementById("viewerDownloadBtn");
+      dlBtn.classList.add("hidden");
+
+      if (note.type === "text") {
+        area.innerHTML = `<div class="bg-white p-5 rounded-2xl border border-slate-200 text-sm md:text-base leading-relaxed whitespace-pre-line font-medium text-slate-800">${note.content}</div>`;
+      } else if (note.type === "pdf_link") {
+        let embedUrl = note.url;
+        if (embedUrl.includes("drive.google.com") && embedUrl.includes("/view")) embedUrl = embedUrl.replace("/view", "/preview");
+        dlBtn.href = note.url;
+        dlBtn.target = "_blank";
+        dlBtn.classList.remove("hidden");
+        area.innerHTML = `<iframe src="${embedUrl}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
+      } else if (note.type === "pdf_file" || note.type === "image_file") {
+        const blob = await getPdfBlob(note.blobKey);
+        if (!blob) {
+          area.innerHTML = `<div class="bg-white p-6 rounded-xl text-center text-sm text-rose-600 font-bold">यह फ़ाइल इस ब्राउज़र में उपलब्ध नहीं है।</div>`;
+        } else {
+          const blobUrl = URL.createObjectURL(blob);
+          dlBtn.href = blobUrl;
+          dlBtn.download = note.type === "image_file" ? `${note.title}.png` : `${note.title}.pdf`;
+          dlBtn.classList.remove("hidden");
+          area.innerHTML = note.type === "image_file"
+            ? `<img src="${blobUrl}" alt="${note.title}" class="max-w-full mx-auto rounded-xl shadow border border-slate-300 bg-white" />`
+            : `<iframe src="${blobUrl}" class="w-full h-full rounded-xl border border-slate-300 bg-white"></iframe>`;
+        }
+      }
+
+      document.getElementById("noteViewerModal").classList.remove("hidden");
+    }
+
+    function closeNoteViewer() {
+      document.getElementById("viewerContentArea").innerHTML = "";
+      closeModal("noteViewerModal");
+    }
+
+    function renderLeaderboard() {
+      const sorted = [...resultsHistory].sort((a, b) => b.score - a.score || b.accuracy - a.accuracy).slice(0, 20);
+      document.getElementById("leaderboardBody").innerHTML = sorted.map((r, idx) => {
+        const medal = idx === 0 ? "🥇" : idx === 1 ? "🥈" : idx === 2 ? "🥉" : `#${idx + 1}`;
+        return `
+          <tr class="hover:bg-slate-50">
+            <td class="p-2.5 font-extrabold">${medal}</td>
+            <td class="p-2.5 font-bold text-slate-900">${r.name}</td>
+            <td class="p-2.5 text-slate-600">${r.exam || "-"}</td>
+            <td class="p-2.5 text-slate-600">${r.subject}</td>
+            <td class="p-2.5 font-extrabold text-indigo-600">${r.score}/${r.total}</td>
+            <td class="p-2.5 font-bold text-emerald-600">${r.accuracy}%</td>
+          </tr>`;
+      }).join("");
+    }
+
+    function toggleAuthMode(mode) {
+      authMode = mode;
+      const isReg = mode === "register";
+      document.getElementById("regNameField").classList.toggle("hidden", !isReg);
+      document.getElementById("regMobileField").classList.toggle("hidden", !isReg);
+      document.getElementById("regExamField").classList.toggle("hidden", !isReg);
+      document.getElementById("authSubmitBtn").textContent = isReg ? "अकाउंट बनाएं और लॉगिन करें" : "लॉगिन करें";
+      document.getElementById("tabLoginBtn").className = !isReg ? "flex-1 py-2 text-xs font-extrabold rounded-lg bg-white text-indigo-600 shadow-sm" : "flex-1 py-2 text-xs font-extrabold rounded-lg text-slate-600";
+      document.getElementById("tabRegisterBtn").className = isReg ? "flex-1 py-2 text-xs font-extrabold rounded-lg bg-white text-indigo-600 shadow-sm" : "flex-1 py-2 text-xs font-extrabold rounded-lg text-slate-600";
+    }
+
+    function handleStudentAuth(e) {
+      e.preventDefault();
+      const loginId = document.getElementById("stuLoginId").value.trim().toLowerCase();
+      const password = document.getElementById("stuPassword").value.trim();
+
+      if (authMode === "register") {
+        const name = document.getElementById("stuName").value.trim();
+        const mobile = document.getElementById("stuMobile").value.trim();
+        const exam = document.getElementById("stuExam").value;
+        if (!name || !mobile) return showToast("⚠️ कृपया नाम और मोबाइल नंबर भरें।");
+        if (studentsList.some(s => s.loginId === loginId)) return showToast("⚠️ यह ईमेल/मोबाइल पहले से पंजीकृत है।");
+
+        const newStu = { name, mobile, exam, loginId, password };
+        studentsList.push(newStu);
+        currentStudent = newStu;
+        saveAllData(false);
+        showToast("🎉 रजिस्ट्रेशन सफल! स्वागत है " + name);
+      } else {
+        const found = studentsList.find(s => (s.loginId === loginId || s.mobile === loginId) && s.password === password);
+        if (!found) return showToast("❌ गलत ईमेल/मोबाइल या पासवर्ड!");
+        currentStudent = found;
+        saveAllData(false);
+        showToast("✅ लॉगिन सफल!");
+      }
+      renderProfileTab();
+      refreshDashboard();
+    }
+
+    function logoutStudent() {
+      currentStudent = null;
+      saveAllData(false);
+      renderProfileTab();
+      refreshDashboard();
+      showToast("लॉगआउट हो गया।");
+    }
+
+    function renderProfileTab() {
+      const authBox = document.getElementById("authContainer");
+      const profBox = document.getElementById("profileContainer");
+
+      if (!currentStudent) {
+        authBox.classList.remove("hidden");
+        profBox.classList.add("hidden");
+        return;
+      }
+
+      authBox.classList.add("hidden");
+      profBox.classList.remove("hidden");
+      document.getElementById("profAvatar").textContent = currentStudent.name.charAt(0).toUpperCase();
+      document.getElementById("profName").textContent = currentStudent.name;
+      document.getElementById("profMeta").textContent = `${currentStudent.exam} • ${currentStudent.mobile || currentStudent.loginId}`;
+      updateStreakAndCoins(0);
+
+      const myPays = paymentsList.filter(p => p.studentId === currentStudent.loginId);
+      document.getElementById("studentEnrollmentsList").innerHTML = myPays.length
+        ? myPays.map(p => `
+            <div class="p-3 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-bold text-slate-900">${p.courseTitle}</p>
+                <p class="text-[11px] text-slate-500">UTR: ${p.utr} • ₹${p.amount}</p>
+              </div>
+              <span class="px-2.5 py-1 rounded-full font-bold ${p.status === "approved" ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-800"}">
+                ${p.status === "approved" ? "✅ सक्रिय" : "⏳ पेंडिंग"}
+              </span>
+            </div>`).join("")
+        : `<p class="text-slate-500">आपने अभी कोई पेड कोर्स नहीं खरीदा है।</p>`;
+
+      const myHist = resultsHistory.filter(r => r.loginId === currentStudent.loginId);
+      document.getElementById("studentHistoryList").innerHTML = myHist.length
+        ? myHist.map(h => `
+            <div class="p-3 rounded-xl border border-slate-200 flex justify-between items-center">
+              <div>
+                <p class="font-bold text-slate-900">${h.subject}</p>
+                <p class="text-[11px] text-slate-500">${h.date || ""}</p>
+              </div>
+              <span class="font-extrabold text-indigo-600">स्कोर: ${h.score}/${h.total} (${h.accuracy}%)</span>
+            </div>`).join("")
+        : `<p class="text-slate-500">आपने अभी कोई टेस्ट नहीं दिया है।</p>`;
+    }
+
+    function openDoubtModal() {
+      const q = examState.questions[examState.currentIdx];
+      document.getElementById("doubtQPreview").textContent = q.question;
+      document.getElementById("doubtInputText").value = "";
+      document.getElementById("doubtModal").classList.remove("hidden");
+    }
+
+    function submitDoubt() {
+      const text = document.getElementById("doubtInputText").value.trim();
+      if (!text) return showToast("⚠️ कृपया अपना सवाल लिखें।");
+      const q = examState.questions[examState.currentIdx];
+      doubtsList.unshift({
+        id: "d_" + Date.now(),
+        studentName: currentStudent ? currentStudent.name : "Guest Student",
+        question: q.question,
+        doubtText: text,
+        date: new Date().toLocaleDateString("hi-IN")
+      });
+      saveAllData(false);
+      closeModal("doubtModal");
+      showToast("✅ आपका Doubt Admin को भेज दिया गया है।");
+    }
+
+    function openAdminGate() {
+      if (isAdminUnlocked) switchTab("admin");
+      else {
+        document.getElementById("adminPinInput").value = "";
+        document.getElementById("adminPinModal").classList.remove("hidden");
+      }
+    }
+
+    function verifyAdminPin() {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin === appSettings.adminPin) {
+        isAdminUnlocked = true;
+        sessionStorage.setItem("va_admin", "1");
+        document.getElementById("desktopAdminTab").classList.remove("hidden");
+        closeModal("adminPinModal");
+        switchTab("admin");
+        showToast("🔓 Admin Panel अनलॉक हो गया!");
+      } else {
+        showToast("❌ गलत Admin PIN!");
+      }
+    }
+
+    function lockAdmin() {
+      isAdminUnlocked = false;
+      sessionStorage.removeItem("va_admin");
+      document.getElementById("desktopAdminTab").classList.add("hidden");
+      switchTab("home");
+      showToast("🔒 Admin Panel लॉक कर दिया गया।");
+    }
+
+    function switchAdminSub(subName) {
+      document.querySelectorAll(".asub-section").forEach(el => el.classList.add("hidden"));
+      document.getElementById("asub-" + subName).classList.remove("hidden");
+      document.querySelectorAll(".asub-btn").forEach(btn => {
+        const active = btn.dataset.asub === subName;
+        btn.className = active
+          ? "asub-btn bg-indigo-600 text-white text-xs font-bold px-3.5 py-2 rounded-xl shrink-0"
+          : "asub-btn bg-white text-slate-700 border border-slate-200 text-xs font-bold px-3.5 py-2 rounded-xl shrink-0";
+      });
+    }
+
+    function renderAdminPanel() {
+      if (!isAdminUnlocked) return switchTab("home");
+      document.getElementById("desktopAdminTab").classList.remove("hidden");
+      document.getElementById("adminTotalQCount").textContent = questionsBank.length;
+      document.getElementById("adminUpiShow").textContent = appSettings.upiId;
+      document.getElementById("settingUpiId").value = appSettings.upiId;
+      document.getElementById("settingNotice").value = appSettings.notice;
+      document.getElementById("settingAdminPin").value = appSettings.adminPin;
+      document.getElementById("settingFirebaseUrl").value = appSettings.firebaseUrl || "";
+
+      const pendingCount = paymentsList.filter(p => p.status === "pending").length;
+      document.getElementById("pendingPayBadge").textContent = pendingCount;
+
+      const courseOpts = `<option value="FREE">🆓 सभी के लिए मुफ़्त (Free)</option>` +
+        coursesList.filter(c => Number(c.price) > 0).map(c => `<option value="${c.id}">🔒 केवल: ${c.title}</option>`).join("");
+      document.getElementById("noteAccessCourse").innerHTML = courseOpts;
+      document.getElementById("vidAccessCourse").innerHTML = courseOpts;
+
+      applyAppBranding();
+      renderAdminQuestions();
+      renderAdminVideos();
+      renderAdminNotes();
+      renderAdminCourses();
+      renderAdminPayments();
+      renderAdminDoubts();
+    }
+
+    async function addSingleQuestion() {
+      const subject = document.getElementById("newQSubject").value.trim() || "General";
+      const question = document.getElementById("newQText").value.trim();
+      const questionEn = document.getElementById("newQTextEn").value.trim();
+      const opts = [
+        document.getElementById("newOpt0").value.trim(),
+        document.getElementById("newOpt1").value.trim(),
+        document.getElementById("newOpt2").value.trim(),
+        document.getElementById("newOpt3").value.trim()
+      ];
+      const answer = parseInt(document.getElementById("newQAns").value, 10);
+      const explanation = document.getElementById("newQExp").value.trim();
+      const qImgFile = document.getElementById("newQImageInput").files[0];
+
+      if (!question || opts.some(o => !o)) return showToast("⚠️ कृपया प्रश्न और चारों विकल्प भरें।");
+
+      let imageUrl = "";
+      if (qImgFile) {
+        try { imageUrl = await compressImageToDataUrl(qImgFile, 600); } catch (e) {}
+      }
+
+      questionsBank.unshift({ id: Date.now(), subject, question, questionEn, options: opts, answer, explanation, image: imageUrl });
+      saveAllData(true);
+      document.getElementById("newQText").value = "";
+      document.getElementById("newQTextEn").value = "";
+      document.getElementById("newQImageInput").value = "";
+      ["newOpt0", "newOpt1", "newOpt2", "newOpt3", "newQExp"].forEach(id => document.getElementById(id).value = "");
+      renderAdminPanel();
+      showToast("✅ नया प्रश्न जुड़ गया!");
+    }
+
+    function importJsonQuestions(mode) {
+      const fileInput = document.getElementById("jsonFileInput");
+      if (!fileInput.files || !fileInput.files[0]) return showToast("⚠️ पहले JSON फ़ाइल चुनें।");
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (!Array.isArray(parsed)) throw new Error("Invalid format");
+          const formatted = parsed.map((item, idx) => ({
+            id: Date.now() + idx,
+            subject: item.subject || "Mathematics",
+            question: item.question,
+            questionEn: item.questionEn || "",
+            options: item.options,
+            answer: Number(item.answer),
+            explanation: item.explanation || "",
+            image: item.image || ""
+          })).filter(q => q.question && Array.isArray(q.options) && q.options.length >= 4);
+
+          if (mode === "replace") questionsBank = formatted;
+          else questionsBank = [...formatted, ...questionsBank];
+
+          saveAllData(true);
+          renderAdminPanel();
+          showToast(`🎉 ${formatted.length} प्रश्न सफलतापूर्वक अपलोड हो गए!`);
+        } catch (err) {
+          showToast("❌ अमान्य JSON फ़ाइल प्रारूप!");
+        }
+      };
+      reader.readAsText(fileInput.files[0]);
+    }
+
+    function exportQuestionsJson() {
+      const blob = new Blob([JSON.stringify(questionsBank, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "victor_academy_questions_backup.json";
+      a.click();
+    }
+
+    function renderAdminQuestions() {
+      const qSearch = document.getElementById("adminQSearch").value.toLowerCase();
+      const filtered = questionsBank.filter(q => q.question.toLowerCase().includes(qSearch) || q.subject.toLowerCase().includes(qSearch)).slice(0, 60);
+      document.getElementById("adminQuestionsList").innerHTML = filtered.map(q => `
+        <div class="p-2.5 rounded-xl border border-slate-200 flex justify-between items-start gap-2 text-xs">
+          <div>
+            <span class="text-[10px] font-bold bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded">${q.subject}</span>
+            ${q.image ? `<span class="text-[10px] font-bold bg-emerald-50 text-emerald-700 px-2 py-0.5 rounded ml-1">🖼️ इमेज</span>` : ""}
+            <p class="font-bold text-slate-800 mt-1">${q.question}</p>
+          </div>
+          <button onclick="deleteQuestion(${q.id})" class="text-rose-600 hover:bg-rose-50 px-2 py-1 rounded font-bold shrink-0">🗑️</button>
+        </div>`).join("");
+    }
+
+    function deleteQuestion(id) {
+      questionsBank = questionsBank.filter(q => q.id !== id);
+      saveAllData(true);
+      renderAdminPanel();
+      showToast("प्रश्न हटा दिया गया।");
+    }
+
+    function addNewVideo() {
+      const title = document.getElementById("vidTitle").value.trim();
+      const subject = document.getElementById("vidSubject").value.trim() || "General";
+      const url = document.getElementById("vidUrl").value.trim();
+      const courseId = document.getElementById("vidAccessCourse").value;
+      if (!title || !url) return showToast("⚠️ कृपया वीडियो का शीर्षक और YouTube लिंक डालें।");
+
+      videosList.unshift({ id: "v_" + Date.now(), title, subject, url, courseId, date: new Date().toLocaleDateString("hi-IN") });
+      saveAllData(true);
+      document.getElementById("vidTitle").value = "";
+      document.getElementById("vidUrl").value = "";
+      renderAdminVideos();
+      showToast("✅ वीडियो लेक्चर जुड़ गया!");
+    }
+
+    function renderAdminVideos() {
+      document.getElementById("adminVideosList").innerHTML = videosList.map(v => `
+        <div class="p-2.5 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
+          <div>
+            <p class="font-bold text-slate-900">${v.title}</p>
+            <p class="text-[11px] text-slate-500">${v.subject}</p>
+          </div>
+          <button onclick="deleteAdminVideo('${v.id}')" class="text-rose-600 font-bold px-2 py-1">🗑️ हटाएं</button>
+        </div>`).join("");
+    }
+
+    function deleteAdminVideo(id) {
+      videosList = videosList.filter(v => v.id !== id);
+      saveAllData(true);
+      renderAdminVideos();
+      showToast("वीडियो हटा दिया गया।");
+    }
+
+    async function saveAdminNote() {
+      const title = document.getElementById("noteTitle").value.trim();
+      const subject = document.getElementById("noteSubject").value.trim() || "General";
+      const courseId = document.getElementById("noteAccessCourse").value;
+      const pdfFile = document.getElementById("notePdfFile").files[0];
+      const driveLink = document.getElementById("noteDriveLink").value.trim();
+      const textBody = document.getElementById("noteTextBody").value.trim();
+
+      if (!title) return showToast("⚠️ कृपया नोट्स/PDF का शीर्षक लिखें।");
+
+      const noteId = "note_" + Date.now();
+      const dateStr = new Date().toLocaleDateString("hi-IN");
+
+      if (pdfFile) {
+        const blobKey = "blob_" + noteId;
+        const isImg = pdfFile.type.startsWith("image/");
+        try {
+          await savePdfBlob(blobKey, pdfFile);
+          notesList.unshift({ id: noteId, title, subject, courseId, type: isImg ? "image_file" : "pdf_file", blobKey, date: dateStr });
+        } catch (err) {
+          return showToast("❌ फ़ाइल सेव करने में त्रुटि हुई।");
+        }
+      } else if (driveLink) {
+        notesList.unshift({ id: noteId, title, subject, courseId, type: "pdf_link", url: driveLink, date: dateStr });
+      } else if (textBody) {
+        notesList.unshift({ id: noteId, title, subject, courseId, type: "text", content: textBody, date: dateStr });
+      } else {
+        return showToast("⚠️ कृपया PDF/इमेज चुनें, Drive लिंक डालें या नोट्स लिखें।");
+      }
+
+      saveAllData(true);
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("notePdfFile").value = "";
+      document.getElementById("noteDriveLink").value = "";
+      document.getElementById("noteTextBody").value = "";
+      renderAdminNotes();
+      showToast("✅ नोट / PDF सफलतापूर्वक प्रकाशित हो गया!");
+    }
+
+    function renderAdminNotes() {
+      document.getElementById("adminNotesList").innerHTML = notesList.map(n => `
+        <div class="p-2.5 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
+          <div>
+            <p class="font-bold text-slate-900">${n.title}</p>
+            <p class="text-[11px] text-slate-500">${n.subject} • ${n.type}</p>
+          </div>
+          <button onclick="deleteAdminNote('${n.id}')" class="text-rose-600 font-bold px-2 py-1">🗑️ हटाएं</button>
+        </div>`).join("");
+    }
+
+    function deleteAdminNote(id) {
+      const target = notesList.find(n => n.id === id);
+      if (target && target.blobKey) deletePdfBlob(target.blobKey);
+      notesList = notesList.filter(n => n.id !== id);
+      saveAllData(true);
+      renderAdminNotes();
+      showToast("नोट/PDF हटा दिया गया।");
+    }
+
+    async function addNewCourse() {
+      const title = document.getElementById("courseTitle").value.trim();
+      const validity = document.getElementById("courseValidity").value.trim() || "6 महीने";
+      const mrp = Number(document.getElementById("courseMrp").value) || 0;
+      const price = Number(document.getElementById("coursePrice").value) || 0;
+      const desc = document.getElementById("courseDesc").value.trim();
+      const imgFile = document.getElementById("courseImgInput").files[0];
+      if (!title) return showToast("⚠️ कोर्स का नाम लिखें।");
+
+      let imageUrl = "";
+      if (imgFile) {
+        try { imageUrl = await compressImageToDataUrl(imgFile, 640); } catch (e) {}
+      }
+
+      coursesList.unshift({ id: "c_" + Date.now(), title, validity, mrp, price, desc, image: imageUrl });
+      saveAllData(true);
+      ["courseTitle", "courseValidity", "courseMrp", "coursePrice", "courseDesc", "courseImgInput"].forEach(id => document.getElementById(id).value = "");
+      renderAdminPanel();
+      showToast("✅ नया कोर्स जुड़ गया!");
+    }
+
+    function renderAdminCourses() {
+      document.getElementById("adminCoursesList").innerHTML = coursesList.map(c => `
+        <div class="p-2.5 rounded-xl border border-slate-200 flex justify-between items-center text-xs">
+          <div class="flex items-center gap-2.5">
+            ${c.image ? `<img src="${c.image}" class="w-10 h-10 rounded-lg object-cover border border-slate-200" />` : ""}
+            <div>
+              <p class="font-bold text-slate-900">${c.title} (₹${c.price})</p>
+              <p class="text-[11px] text-slate-500">वैधता: ${c.validity}</p>
+            </div>
+          </div>
+          <button onclick="deleteCourse('${c.id}')" class="text-rose-600 font-bold px-2 py-1">🗑️ हटाएं</button>
+        </div>`).join("");
+    }
+
+    function deleteCourse(id) {
+      coursesList = coursesList.filter(c => c.id !== id);
+      saveAllData(true);
+      renderAdminPanel();
+      showToast("कोर्स हटा दिया गया।");
+    }
+
+    function renderAdminPayments() {
+      const container = document.getElementById("adminPaymentsList");
+      if (paymentsList.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">अभी कोई पेमेंट रिक्वेस्ट नहीं आई है।</p>`;
+        return;
+      }
+      container.innerHTML = paymentsList.map(p => `
+        <div class="p-3 rounded-xl border border-slate-200 flex flex-wrap justify-between items-center gap-2 text-xs">
+          <div>
+            <p class="font-bold text-slate-900">${p.studentName} (${p.studentMobile})</p>
+            <p class="text-indigo-700 font-semibold">${p.courseTitle} • ₹${p.amount}</p>
+            <p class="font-mono text-[11px] text-slate-600">UTR: <b>${p.utr}</b> • ${p.date}</p>
+          </div>
+          <div class="flex gap-1.5">
+            ${p.status === "pending"
+              ? `<button onclick="approvePayment('${p.id}')" class="bg-emerald-600 text-white font-bold px-3 py-1.5 rounded-lg">✅ Approve करें</button>`
+              : `<span class="bg-emerald-100 text-emerald-800 font-bold px-2.5 py-1 rounded-lg">Approved</span>`}
+          </div>
+        </div>`).join("");
+    }
+
+    function approvePayment(payId) {
+      const rec = paymentsList.find(p => p.id === payId);
+      if (rec) {
+        rec.status = "approved";
+        saveAllData(false);
+        renderAdminPanel();
+        showToast("✅ कोर्स अनलॉक कर दिया गया!");
+      }
+    }
+
+    function renderAdminDoubts() {
+      const container = document.getElementById("adminDoubtsList");
+      if (doubtsList.length === 0) {
+        container.innerHTML = `<p class="text-xs text-slate-500">कोई नया संदेह (Doubt) नहीं है।</p>`;
+        return;
+      }
+      container.innerHTML = doubtsList.map(d => `
+        <div class="p-3 rounded-xl border border-slate-200 text-xs space-y-1">
+          <div class="flex justify-between">
+            <span class="font-bold text-indigo-700">${d.studentName}</span>
+            <span class="text-slate-400">${d.date}</span>
+          </div>
+          <p class="text-slate-600 italic">प्रश्न: ${d.question}</p>
+          <p class="font-bold text-slate-900">संदेह: ${d.doubtText}</p>
+        </div>`).join("");
+    }
+
+    function saveAdminSettings() {
+      appSettings.upiId = document.getElementById("settingUpiId").value.trim() || appSettings.upiId;
+      appSettings.notice = document.getElementById("settingNotice").value.trim() || appSettings.notice;
+      const newPin = document.getElementById("settingAdminPin").value.trim();
+      if (newPin.length >= 4) appSettings.adminPin = newPin;
+      saveAllData(true);
+      refreshDashboard();
+      showToast("💾 सभी सेटिंग्स सेव हो गईं!");
+    }
+
+    (async function initApp() {
+      await initIndexedDB();
+      await pullFromCloudIfConfigured();
+      applyAppBranding();
+      document.getElementById("langToggleBtn").textContent = `🌐 ${appLang}`;
+      if (isAdminUnlocked) document.getElementById("desktopAdminTab").classList.remove("hidden");
+      refreshDashboard();
+    })();
+  </script>
+</body>
+</html>
